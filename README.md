@@ -1,22 +1,48 @@
-# History of Singapura
+# Singapura: Legends of the Lion City
 
 A comic-style story game about the history and culture of Singapore, from the legend of Sang Nila Utama to the modern Lion City.
 
-- Story mode told through illustrated comic panels
-- A short mini-game in each chapter
-- Runs in the browser on phone and desktop
-- Each scene is tagged as **Legend** or **History**, with sources cited
+- **Motion comic story mode:** illustrated panels, speech bubbles, sound effects
+- **A mini-game in every chapter:** Chapter 1 is *Storm Crossing*
+- **Legend or History?** Every scene is tagged, and each chapter ends with a fact card citing sources (NLB Infopedia, Roots.sg) and a 3-question quiz
+- **Light and free:** all art is hand-coded SVG in a shadow-puppet (wayang kulit) style, and sound is synthesized. The full build is about 140 KB.
+- Works on phone and desktop, with keyboard controls and reduced-motion support
 
-## Chapters (planned)
+## Run it
 
-1. ~1299: Sang Nila Utama names Singapura
-2. 1300s: Badang the strongman
-3. 1300s: The swordfish attack
-4. 1819: The free port opens
-5. 1942: Bukit Chandu
-6. 1965: Independence
-7. Today: A multicultural city
+```bash
+npm install
+npm run dev
+```
 
-## Tech (planned)
+Then open http://localhost:5173. Build for hosting with `npm run build` (output in `dist/`).
 
-HTML/CSS comic panels, GSAP animation, Phaser 3 mini-games, SVG and WebP art. Hosted free on GitHub Pages or Vercel.
+**Controls:** tap the panel, or press → / Space to continue and ← to go back. In Storm Crossing, press 1–5 to throw cargo and C to offer the crown.
+
+## Chapters
+
+| # | Chapter | Era | Mini-game | Status |
+|---|---|---|---|---|
+| 1 | The Lion City | c. 1300 | Storm Crossing | ✅ Playable |
+| 2 | The Strongman | 1300s | Rock-throw power meter | Planned |
+| 3 | Attack of the Swordfish | 1300s | Banana-trunk wall | Planned |
+| 4 | The Free Port | 1819 | Spice stall | Planned |
+| 5 | The Battle of Bukit Chandu | 1942 | Story choices | Planned |
+| 6 | A Nation Is Born | 1965 | Nation builder | Planned |
+| 7 | The Lion City Today | Today | Hawker food match | Planned |
+
+## Project layout
+
+```
+src/
+  art/        SVG drawing kit + scenes per chapter
+  content/    story script, facts and quiz per chapter
+  games/      mini-games
+  screens/    title, chapter map, comic reader
+  core/       progress saving, synthesized sound
+docs/         PLAN.md (roadmap), SOURCES.md (citations)
+```
+
+## Tech
+
+Vite, vanilla JavaScript, GSAP. No image or audio files.

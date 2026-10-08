@@ -1,0 +1,18 @@
+{
+  "name": "history-of-singapura",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A comic-style story game about the history and culture of Singapore",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.15.0"
+  },
+  "devDependencies": {
+    "vite": "^8.3.4"
+  }
+}
