@@ -17,6 +17,8 @@ npm run dev
 
 Then open http://localhost:5173. Build for hosting with `npm run build` (output in `dist/`).
 
+Run the tests (scene rendering, story content, quiz, saved progress) with `npm test`.
+
 **Controls:** tap the panel, or press → / Space to continue and ← to go back. In Storm Crossing, press 1–5 to throw cargo and C to offer the crown.
 
 ## Chapters

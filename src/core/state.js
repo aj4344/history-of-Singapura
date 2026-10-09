@@ -3,15 +3,24 @@
 
 const KEY = 'singapura:v1';
 
+// Saved data may be missing, old or hand-edited, so keep only well-formed values.
 function load() {
   try {
-    return JSON.parse(localStorage.getItem(KEY)) || {};
+    const raw = JSON.parse(localStorage.getItem(KEY));
+    const completed = {};
+    if (raw && typeof raw.completed === 'object' && raw.completed !== null) {
+      for (const [n, v] of Object.entries(raw.completed)) {
+        const stars = Number(v?.stars);
+        if (/^\d+$/.test(n) && stars >= 1 && stars <= 3) completed[n] = { stars: Math.round(stars) };
+      }
+    }
+    return { completed, muted: raw?.muted === true };
   } catch {
-    return {};
+    return { completed: {}, muted: false };
   }
 }
 
-export const state = { completed: {}, muted: false, ...load() };
+export const state = load();
 
 export function save() {
   try {

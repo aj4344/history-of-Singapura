@@ -37,8 +37,10 @@ export function chapterScreen(app, ch, startAt = 0) {
   let idx = Math.min(Math.max(0, startAt), panels.length - 1);
   let mode = 'panel';
   let busy = false;
+  let alive = true;
   let enterTl = null;
   let drift = null;
+  let pageTurn = null;
   let stopGame = null;
 
   render(
@@ -72,6 +74,7 @@ export function chapterScreen(app, ch, startAt = 0) {
   }
 
   function showStep(dir = 1) {
+    if (!alive) return; // the player left this screen mid page-turn
     stopAnims();
     const p = panels[idx];
     if (p.game) {
@@ -105,12 +108,16 @@ export function chapterScreen(app, ch, startAt = 0) {
     const bubbleEls = stage.querySelectorAll('.bubble');
     // Sound effects marked `after` land once every bubble has been read.
     const sfxAt = p.sfx?.after ? 0.9 + bubbleEls.length * 0.8 : 0.35;
+    const captionEl = stage.querySelector('.caption');
+    const sfxEls = stage.querySelectorAll('.sfx');
     enterTl = gsap.timeline();
     enterTl
       .from(stage.querySelector('.panel-wrap'), { x: 40 * dir, opacity: 0, duration: 0.45, ease: 'power3.out' })
-      .from(svg, { scale: 1.06, duration: 1.2, ease: 'power2.out', transformOrigin: '50% 50%' }, 0)
-      .from(stage.querySelector('.caption'), { y: -10, opacity: 0, duration: 0.35 }, 0.2)
-      .from(stage.querySelectorAll('.sfx'), { scale: 2.6, opacity: 0, rotation: -25, duration: 0.45, ease: 'back.out(2)' }, sfxAt);
+      .from(svg, { scale: 1.06, duration: 1.2, ease: 'power2.out', transformOrigin: '50% 50%' }, 0);
+    if (captionEl) enterTl.from(captionEl, { y: -10, opacity: 0, duration: 0.35 }, 0.2);
+    if (sfxEls.length) {
+      enterTl.from(sfxEls, { scale: 2.6, opacity: 0, rotation: -25, duration: 0.45, ease: 'back.out(2)' }, sfxAt);
+    }
     bubbleEls.forEach((b, k) => {
       enterTl.from(b, {
         scale: 0,
@@ -141,7 +148,7 @@ export function chapterScreen(app, ch, startAt = 0) {
       return;
     }
     busy = true;
-    gsap.to(wrap, {
+    pageTurn = gsap.to(wrap, {
       x: -30 * dir,
       opacity: 0,
       duration: 0.2,
@@ -297,6 +304,8 @@ export function chapterScreen(app, ch, startAt = 0) {
   showStep(1);
 
   return () => {
+    alive = false;
+    pageTurn?.kill();
     stopAnims();
     document.removeEventListener('keydown', onKey);
   };

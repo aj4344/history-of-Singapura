@@ -18,7 +18,7 @@ export const icons = {
 };
 
 export const muteButton = () =>
-  `<button class="btn icon-btn" data-mute aria-pressed="${state.muted}" aria-label="Sound off">${state.muted ? icons.soundOff : icons.soundOn}</button>`;
+  `<button class="btn icon-btn" data-mute aria-pressed="${state.muted}" aria-label="Mute sound">${state.muted ? icons.soundOff : icons.soundOn}</button>`;
 
 export function wireMute(root) {
   const btn = root.querySelector('[data-mute]');

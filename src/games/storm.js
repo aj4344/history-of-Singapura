@@ -112,6 +112,9 @@ export function stormGame(stage, { onWin, reduced = false }) {
 
     const $ = (s) => stage.querySelector(s);
     const svg = $('.art svg');
+    // Story scenes are pictures (role="img"), which hides their children from
+    // screen readers. The game scene holds buttons, so it must be a group.
+    svg.setAttribute('role', 'group');
     const shipEl = svg.querySelector('[data-ship]');
     const fx = svg.querySelector('[data-fx]');
     const waveEls = WAVES.map((w) => ({ ...w, el: svg.querySelector(`[data-wave="${w.key}"]`) }));

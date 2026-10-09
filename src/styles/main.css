@@ -829,6 +829,19 @@ button {
   line-height: 18px;
 }
 
+/* SVG elements don't draw outlines reliably, so focus shows on the hit shapes. */
+.cargo-item:focus,
+[data-crown-hit]:focus {
+  outline: none;
+}
+
+.cargo-item:focus-visible rect,
+[data-crown-hit]:focus-visible {
+  stroke: var(--gold);
+  stroke-width: 4;
+  stroke-dasharray: 6 4;
+}
+
 .crown-btn {
   position: absolute;
   z-index: 5;
@@ -894,6 +907,13 @@ button {
     position: static;
     max-width: none;
     margin-top: 12px;
+  }
+
+  /* Captions sit below the panel on phones, so the tag can use the bottom corner
+     and leave the top free for speech bubbles. */
+  .tag {
+    top: auto;
+    bottom: 4%;
   }
 
   .bubble {

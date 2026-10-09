@@ -51,14 +51,14 @@ export default {
     {
       art: () => naming('raise'),
       tag: 'legend',
-      bubbles: [{ who: 'Sang Nila Utama', text: 'A lion is a good sign. Then this land shall be called…', x: 6, y: 7, w: 42 }],
+      bubbles: [{ who: 'Sang Nila Utama', text: 'A lion is a good sign. Then this land shall be called…', x: 4, y: 5, w: 52 }],
       sfx: { text: 'SINGAPURA!', x: 30, y: 60, after: true },
     },
     {
       art: port,
       tag: 'history',
       caption:
-        'He ruled as Sri Tri Buana, "Lord of Three Worlds." Singapura grew into a busy trading port, with a palace on Bukit Larangan, the "Forbidden Hill." Today it is called Fort Canning Hill.',
+        'By the 1300s, Singapura was a busy trading port. Archaeologists believe its rulers lived on Bukit Larangan, the "Forbidden Hill." Today it is called Fort Canning Hill.',
       captionPos: 'bottom right',
     },
   ],
@@ -66,19 +66,20 @@ export default {
   facts: {
     legend: [
       'This story comes from the <b>Sejarah Melayu</b> (Malay Annals), a royal Malay text written in the 1600s, about 300 years after the events.',
-      'It tells of Prince Sang Nila Utama, the stormy crossing, the crown given to the sea, and the "lion" at the river mouth.',
+      'It tells of Prince Sang Nila Utama, the stormy crossing, the crown given to the sea, and the "lion" at the river mouth. He then ruled as Sri Tri Buana, "Lord of Three Worlds."',
       'The Annals give no dates. The famous year <b>1299</b> is an estimate made by historian William Linehan in 1947.',
     ],
     history: [
       'A port called <b>Temasek</b> really existed. The Chinese traveller <b>Wang Dayuan</b> visited around 1330 and described it, calling it <i>Danmaxi</i>.',
       'Since 1984, archaeologists digging on <b>Fort Canning Hill</b> have found 14th-century Chinese porcelain and Song dynasty coins: signs of a wealthy trading town.',
-      '<b>Lions never lived in Singapore.</b> Historians think the beast may have been a Malayan tiger.',
+      '<b>Lions never lived in Singapore.</b> Many historians think the beast was a Malayan tiger, but this is still debated.',
     ],
     sources: [
       ['NLB Infopedia: Sang Nila Utama', 'https://eresources.nlb.gov.sg/infopedia/articles/SIP_93_2005-01-26.html'],
       ['NLB Infopedia: Fort Canning Hill', 'https://eresources.nlb.gov.sg/infopedia/articles/SIP_8_2004-12-10.html'],
       ['Roots.sg: Archaeological Excavation Site at Fort Canning Park', 'https://www.roots.gov.sg/places/places-landing/places/surveyed-sites/archaeological-excavation-site-at-fort-canning-park'],
       ['Roots.sg: The Land Before 1819', 'https://www.roots.gov.sg/stories-landing/stories/the-land-before-1819/the-land-before-1819'],
+      ['NUS: The History of Singapore\'s Wild Tigers', 'https://fass.nus.edu.sg/srn/2022/08/01/the-history-of-singapores-wild-tigers/'],
     ],
   },
 
@@ -96,10 +97,10 @@ export default {
       explain: 'Lion City. It comes from Sanskrit: simha (lion) + pura (city).',
     },
     {
-      q: 'Lions never lived in Singapore. What do historians think the prince really saw?',
+      q: 'Lions never lived in Singapore. What do many historians think the prince really saw?',
       options: ['An elephant', 'A crocodile', 'A Malayan tiger', 'A deer'],
       answer: 2,
-      explain: 'Probably a Malayan tiger. Wild tigers lived on the island until about 1930.',
+      explain: 'A Malayan tiger is the most common guess, though no one knows for sure. The last wild tiger in Singapore was shot in 1930.',
     },
   ],
 };
