@@ -29,6 +29,9 @@ for (const c of chapters.filter((ch) => ch.content)) {
       for (const b of p.bubbles || []) {
         assert.ok(b.who && b.text, `panel ${i + 1}: bubble needs a speaker and text`);
         assert.ok(b.x >= 0 && b.x <= 100 && b.y >= 0 && b.y <= 100, `panel ${i + 1}: bubble off the panel`);
+        // On wide screens the Legend/History tag fills the top right corner.
+        const underTag = b.y < 15 && b.x + (b.w || 42) > 83;
+        assert.ok(!underTag, `panel ${i + 1}: bubble covers the Legend/History tag`);
       }
       if (p.sfx) assert.ok(p.sfx.x >= 0 && p.sfx.x <= 100 && p.sfx.y >= 0 && p.sfx.y <= 100);
     }
