@@ -3,17 +3,32 @@ import { singa, seal } from '../art/kit.js';
 import { chapters } from '../content/chapters.js';
 import { completeChapter, reducedMotion } from '../core/state.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
+import { localize, t } from '../core/i18n.js';
 import { stormGame } from '../games/storm.js';
+import { throwGame } from '../games/throw.js';
+import { wallGame } from '../games/wall.js';
+import { stallGame } from '../games/stall.js';
+import { messengerGame } from '../games/messenger.js';
+import { builderGame } from '../games/builder.js';
+import { hawkerGame } from '../games/hawker.js';
 import { icons, muteButton, wireMute } from '../ui/icons.js';
 import { render } from '../ui/dom.js';
 import { starsMarkup } from './chapters.js';
 
-const GAMES = { storm: stormGame };
+const GAMES = {
+  storm: stormGame,
+  throw: throwGame,
+  wall: wallGame,
+  stall: stallGame,
+  messenger: messengerGame,
+  builder: builderGame,
+  hawker: hawkerGame,
+};
 
 const tagMarkup = (tag) =>
   tag === 'history'
-    ? `<span class="tag history">${icons.lens} History</span>`
-    : `<span class="tag legend">${icons.scroll} Legend</span>`;
+    ? `<span class="tag history">${icons.lens} ${t('tag.history')}</span>`
+    : `<span class="tag legend">${icons.scroll} ${t('tag.legend')}</span>`;
 
 function panelMarkup(p) {
   const bubbles = (p.bubbles || [])
@@ -47,8 +62,8 @@ export function chapterScreen(app, ch, startAt = 0) {
     app,
     `<div class="screen chapter">
       <header class="topbar">
-        <a class="btn icon-btn" href="#/chapters" aria-label="Back to chapters">${icons.back}</a>
-        <div class="title"><div class="eyebrow">Chapter ${ch.n} · ${ch.era}</div><h1>${ch.title}</h1></div>
+        <a class="btn icon-btn" href="#/chapters" aria-label="${t('back.chapters')}">${icons.back}</a>
+        <div class="title"><div class="eyebrow">${t('chapter.n', { n: ch.n })} · ${ch.era}</div><h1>${ch.title}</h1></div>
         ${muteButton()}
       </header>
       <div class="stage"></div>
@@ -91,17 +106,18 @@ export function chapterScreen(app, ch, startAt = 0) {
       `${panelMarkup(p)}
       ${dots()}
       <div class="controls">
-        <button class="btn btn-ghost" data-prev ${idx === 0 ? 'disabled' : ''}>${icons.left} Back</button>
-        <span class="hint hide-sm">Tap the panel or press →</span>
-        <button class="btn btn-red" data-next>${p.next || 'Next'} ${icons.right}</button>
+        <button class="btn btn-ghost" data-prev ${idx === 0 ? 'disabled' : ''}>${icons.left} ${t('back')}</button>
+        <span class="hint hide-sm">${t('hint.panel')}</span>
+        <button class="btn btn-red" data-next>${p.next || t('next')} ${icons.right}</button>
       </div>`,
     );
+    if (p.alt) stage.querySelector('.art svg').setAttribute('aria-label', p.alt);
     stage.querySelector('.panel').addEventListener('click', next);
     stage.querySelector('[data-next]').addEventListener('click', next);
     stage.querySelector('[data-prev]').addEventListener('click', prev);
 
     const said = [p.caption, ...(p.bubbles || []).map((b) => `${b.who}: ${b.text}`), p.sfx?.text].filter(Boolean);
-    live.textContent = `Panel ${idx + 1} of ${panels.length}. ${plain(said.join(' '))}`;
+    live.textContent = t('panel.live', { n: idx + 1, total: panels.length, text: plain(said.join(' ')) });
 
     if (reduced) return;
     const svg = stage.querySelector('.art svg');
@@ -195,28 +211,30 @@ export function chapterScreen(app, ch, startAt = 0) {
   // ---------- Legend or History? ----------
   function showFacts() {
     mode = 'facts';
+    // Chapters with no legend compare the popular story with the record instead.
+    const v = facts.record ? '2' : '';
     const li = (s) => `<li>${s}</li>`;
     render(
       stage,
       `<div class="card facts">
-        <h2 class="card-title">Legend or History?</h2>
-        <p class="lead">Part of this story is legend and part is proven by evidence. Here's how to tell them apart.</p>
+        <h2 class="card-title">${t(`facts.title${v}`)}</h2>
+        <p class="lead">${t(`facts.lead${v}`)}</p>
         <div class="vs-grid">
-          <section class="vs-col legend"><header>${icons.scroll} The legend says</header><ul>${facts.legend.map(li).join('')}</ul></section>
-          <section class="vs-col history"><header>${icons.lens} Historians found</header><ul>${facts.history.map(li).join('')}</ul></section>
+          <section class="vs-col legend"><header>${icons.scroll} ${t(`facts.legend${v}`)}</header><ul>${facts.legend.map(li).join('')}</ul></section>
+          <section class="vs-col history"><header>${icons.lens} ${t(`facts.history${v}`)}</header><ul>${facts.history.map(li).join('')}</ul></section>
         </div>
-        <p class="sources"><b>Sources:</b> ${facts.sources
+        <p class="sources"><b>${t('facts.sources')}</b> ${facts.sources
           .map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`)
           .join(' · ')}</p>
       </div>
       <div class="controls">
-        <button class="btn btn-ghost" data-back>${icons.left} Story</button>
-        <button class="btn btn-red" data-quiz>Take the quiz ${icons.right}</button>
+        <button class="btn btn-ghost" data-back>${icons.left} ${t('facts.story')}</button>
+        <button class="btn btn-red" data-quiz>${t('facts.quiz')} ${icons.right}</button>
       </div>`,
     );
     stage.querySelector('[data-back]').addEventListener('click', () => go(panels.length - 1, -1));
     stage.querySelector('[data-quiz]').addEventListener('click', () => showQuiz(0, 0));
-    live.textContent = 'Legend or History? Read the facts, then take the quiz.';
+    live.textContent = `${t(`facts.title${v}`)} ${t('facts.live')}`;
     if (!reduced) gsap.from('.vs-col', { y: 20, opacity: 0, duration: 0.45, stagger: 0.15 });
     stage.querySelector('.card-title').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }
@@ -228,13 +246,13 @@ export function chapterScreen(app, ch, startAt = 0) {
     render(
       stage,
       `<div class="card quiz">
-        <p class="kicker">Question ${qi + 1} of ${quiz.length}</p>
+        <p class="kicker">${t('quiz.n', { n: qi + 1, total: quiz.length })}</p>
         <h2 class="quiz-q">${q.q}</h2>
         <div class="quiz-options">${q.options
           .map((o, k) => `<button class="btn" data-opt="${k}">${'ABCD'[k]}. ${o}</button>`)
           .join('')}</div>
         <p class="feedback" aria-live="polite"></p>
-        <div class="row"><button class="btn btn-red" data-continue hidden>${qi + 1 < quiz.length ? 'Next question' : 'See my result'} ${icons.right}</button></div>
+        <div class="row"><button class="btn btn-red" data-continue hidden>${qi + 1 < quiz.length ? t('quiz.next') : t('quiz.result')} ${icons.right}</button></div>
       </div>`,
     );
     const opts = [...stage.querySelectorAll('[data-opt]')];
@@ -249,11 +267,11 @@ export function chapterScreen(app, ch, startAt = 0) {
         if (pick === q.answer) {
           gained = 1;
           sfx.right();
-          feedback.textContent = `Correct! ${q.explain}`;
+          feedback.textContent = `${t('quiz.right')} ${q.explain}`;
         } else {
           btn.classList.add('wrong');
           sfx.wrong();
-          feedback.textContent = `Not quite. ${q.explain}`;
+          feedback.textContent = `${t('quiz.wrong')} ${q.explain}`;
         }
         cont.hidden = false;
         cont.focus();
@@ -272,20 +290,18 @@ export function chapterScreen(app, ch, startAt = 0) {
     const stars = Math.max(1, score);
     completeChapter(ch.n, stars);
     const nextCh = chapters.find((c) => c.n === ch.n + 1);
-    const teaser = nextCh
-      ? `<p class="teaser">Next: Chapter ${nextCh.n}, <b>${nextCh.title}</b>${nextCh.content ? '' : ' (coming soon)'}</p>`
-      : '';
+    const teaser = nextCh ? t('done.next', { n: nextCh.n, title: localize(nextCh).title }) : t('done.all');
     render(
       stage,
       `<div class="card badge-wrap">
         ${seal()}
-        <h2 class="card-title">Chapter complete!</h2>
+        <h2 class="card-title">${t('done.title')}</h2>
         ${starsMarkup(stars, 'big-stars')}
-        <p>You earned the <b>Lion Seal</b> and answered ${score} of ${quiz.length} questions correctly.</p>
-        ${teaser}
+        <p>${t('done.text', { score, total: quiz.length })}</p>
+        <p class="teaser">${teaser}</p>
         <div class="row">
-          <button class="btn" data-replay>Read again</button>
-          <a class="btn btn-red" href="#/chapters">Chapters ${icons.right}</a>
+          <button class="btn" data-replay>${t('done.again')}</button>
+          ${nextCh ? `<a class="btn" href="#/chapters">${t('title.chapters')}</a><a class="btn btn-red" href="#/chapter/${nextCh.n}">${t('done.play', { n: nextCh.n })} ${icons.right}</a>` : `<a class="btn btn-red" href="#/chapters">${t('title.chapters')} ${icons.right}</a>`}
         </div>
       </div>`,
     );
@@ -294,7 +310,7 @@ export function chapterScreen(app, ch, startAt = 0) {
       showStep(1);
     });
     sfx.chime();
-    live.textContent = `Chapter complete. ${stars} of 3 stars.`;
+    live.textContent = t('done.live', { n: stars });
     if (!reduced) {
       gsap.from('.badge-wrap .seal', { scale: 0, rotation: -120, duration: 0.8, ease: 'back.out(1.6)' });
       gsap.from('.big-stars', { scale: 0, duration: 0.5, delay: 0.4, ease: 'back.out(3)' });

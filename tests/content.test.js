@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { chapters, chapterByNumber } from '../src/content/chapters.js';
 
-const GAMES = ['storm'];
+const GAMES = ['storm', 'throw', 'wall', 'stall', 'messenger', 'builder', 'hawker'];
 
 test('chapters are numbered 1..7 in order, with titles and eras', () => {
   assert.deepEqual(chapters.map((c) => c.n), [1, 2, 3, 4, 5, 6, 7]);

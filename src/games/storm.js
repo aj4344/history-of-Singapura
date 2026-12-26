@@ -3,15 +3,16 @@
 // crown to the sea to calm the storm (as told in the Malay Annals).
 import gsap from 'gsap';
 import { C, scene, sky, cloud, rain as rainArt, lightning, wave, foam, ship, figure, crown, CARGO } from '../art/kit.js';
+import { t as tr } from '../core/i18n.js';
 import { sfx, rain } from '../core/sfx.js';
 import { render, svgNodes } from '../ui/dom.js';
 
 const CARGO_LIST = [
-  { kind: 'sack', name: 'rice sack', x: -66, y: -30 },
-  { kind: 'jar', name: 'porcelain jar', x: -20, y: -52 },
-  { kind: 'chest', name: 'treasure chest', x: 30, y: -30 },
-  { kind: 'spice', name: 'spice box', x: 62, y: -30 },
-  { kind: 'gong', name: 'bronze gong', x: 20, y: -82 },
+  { kind: 'sack', x: -66, y: -30 },
+  { kind: 'jar', x: -20, y: -52 },
+  { kind: 'chest', x: 30, y: -30 },
+  { kind: 'spice', x: 62, y: -30 },
+  { kind: 'gong', x: 20, y: -82 },
 ];
 
 const SHIP_X = 400;
@@ -29,13 +30,13 @@ const WAVES = [
 function stormScene() {
   const cargo = CARGO_LIST.map(
     (c, i) =>
-      `<g class="cargo-item" data-i="${i}" role="button" tabindex="0" aria-label="Throw the ${c.name} overboard (key ${i + 1})" style="cursor:pointer"><g transform="translate(${c.x},${c.y}) scale(.8)"><rect x="-28" y="-28" width="56" height="56" fill="transparent"/>${CARGO[c.kind]}</g></g>`,
+      `<g class="cargo-item" data-i="${i}" role="button" tabindex="0" aria-label="${tr('g1.item', { item: tr(`g1.${c.kind}`), n: i + 1 })}" style="cursor:pointer"><g transform="translate(${c.x},${c.y}) scale(.8)"><rect x="-28" y="-28" width="56" height="56" fill="transparent"/>${CARGO[c.kind]}</g></g>`,
   ).join('');
   const people =
     figure({ x: -98, y: -16, s: 0.5, pose: 'open' }) +
     `<circle data-glow cx="${CROWN_POS.x}" cy="${CROWN_POS.y}" r="13" fill="${C.goldL}" opacity="0"/>` +
     `<g data-prince>${figure({ x: 94, y: -16, s: 0.5, pose: 'stand', crown: true, cape: true, flip: true })}</g>` +
-    `<circle data-crown-hit role="button" aria-label="Offer the crown to the sea" cx="${CROWN_POS.x}" cy="${CROWN_POS.y}" r="20" fill="transparent" style="cursor:pointer;display:none"/>`;
+    `<circle data-crown-hit role="button" aria-label="${tr('g1.crownhit')}" cx="${CROWN_POS.x}" cy="${CROWN_POS.y}" r="20" fill="transparent" style="cursor:pointer;display:none"/>`;
   const shipMarkup = ship({ x: 0, y: 0, s: 1, sail: C.redD, inner: people + cargo + '<g data-fx></g>' });
 
   const waves = WAVES.map(
@@ -44,7 +45,7 @@ function stormScene() {
   );
 
   return scene(
-    'Storm Crossing. The prince\'s ship is tossed by a storm. Throw cargo overboard to keep it afloat.',
+    tr('g1.scene'),
     `<g data-calm-sky>${sky([[0, C.gold], [0.55, C.goldL], [1, C.cream]])}</g>` +
       `<g data-storm-sky>${sky([[0, '#0b1212'], [0.55, '#1d2b2a'], [1, '#3a4844']])}${cloud(150, 60, 2.2, '#2c3b39', 0.9)}${cloud(560, 50, 2.6, '#26302f', 0.95)}${cloud(380, 120, 1.8, '#33423f', 0.8)}</g>` +
       `<g data-bolt opacity="0">${lightning([[620, 30], [590, 130], [628, 142], [574, 290]])}</g>` +
@@ -90,21 +91,21 @@ export function stormGame(stage, { onWin, reduced = false }) {
             <div class="track"><div class="fill"></div></div>
             <span class="label">Temasek</span>
           </div>
-          <div class="meter" role="meter" aria-label="Water in the ship" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="water"></div></div>
-          <div class="meter-label" aria-hidden="true">WATER</div>
+          <div class="meter" role="meter" aria-label="${tr('g1.meter')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="water"></div></div>
+          <div class="meter-label" aria-hidden="true">${tr('g1.water')}</div>
           <div class="overlay" data-overlay>
             <div class="card">
-              <h2>Storm Crossing</h2>
-              <p>Waves are flooding the ship! Throw cargo overboard to keep it afloat.</p>
-              <p><b>Tip:</b> each throw drains some water, so don't waste cargo while the ship is still dry.</p>
-              <button class="btn btn-red" data-start>Set sail!</button>
+              <h2>${tr('g1.title')}</h2>
+              <p>${tr('g1.intro')}</p>
+              <p>${tr('g1.tip')}</p>
+              <button class="btn btn-red" data-start>${tr('g1.start')}</button>
             </div>
           </div>
         </div>
         <div class="controls">
-          <button class="btn btn-gold" data-throw disabled>Throw cargo (5)</button>
-          <span class="hint hide-sm">Tap the cargo, or press keys 1–5</span>
-          <button class="btn btn-red" data-crown hidden>Offer the crown</button>
+          <button class="btn btn-gold" data-throw disabled>${tr('g1.throw', { n: 5 })}</button>
+          <span class="hint hide-sm">${tr('g1.hint')}</span>
+          <button class="btn btn-red" data-crown hidden>${tr('g1.crown')}</button>
         </div>
         <p class="sr-only" aria-live="assertive" data-live></p>
       </div>`,
@@ -194,9 +195,9 @@ export function stormGame(stage, { onWin, reduced = false }) {
       item.style.pointerEvents = 'none';
       water = Math.max(0, water - 24);
       const left = cargoLeft();
-      throwBtn.textContent = left ? `Throw cargo (${left})` : 'No cargo left';
+      throwBtn.textContent = left ? tr('g1.throw', { n: left }) : tr('g1.empty');
       throwBtn.disabled = left === 0;
-      say(`You threw the ${CARGO_LIST[i].name} overboard. ${left} left.`);
+      say(tr('g1.thrown', { item: tr(`g1.${CARGO_LIST[i].kind}`), n: left }));
       const c = CARGO_LIST[i];
       const dx = c.x < 0 ? -70 : 60;
       keep(gsap.timeline()
@@ -238,8 +239,8 @@ export function stormGame(stage, { onWin, reduced = false }) {
       bubble.className = 'bubble';
       bubble.dataset.captain = '';
       bubble.style.cssText = 'left:4%;top:16%;--w:46%';
-      render(bubble, '<span class="who">Ship\'s Captain</span>');
-      bubble.append('Your Highness! The storm will not stop. The sea wants something precious… your crown!');
+      render(bubble, `<span class="who">${tr('g1.captain')}</span>`);
+      bubble.append(tr('g1.plea'));
       panel.appendChild(bubble);
       if (!reduced) keep(gsap.from(bubble, { scale: 0, transformOrigin: '0% 100%', duration: 0.4, ease: 'back.out(2)' }));
       sfx.pop();
@@ -247,7 +248,7 @@ export function stormGame(stage, { onWin, reduced = false }) {
       crownHit.style.display = '';
       crownHit.setAttribute('tabindex', '0');
       keep(gsap.to(svg.querySelector('[data-glow]'), { opacity: 0.85, duration: 0.6, repeat: -1, yoyo: true }));
-      say('The captain says: the sea wants your crown. Press C or the Offer the crown button.');
+      say(tr('g1.plea.live'));
       crownBtn.focus();
     }
 
@@ -273,7 +274,7 @@ export function stormGame(stage, { onWin, reduced = false }) {
           sfx.splash();
           calmTheSea();
         }));
-      say('You offered the crown to the sea.');
+      say(tr('g1.offered'));
     }
 
     function calmTheSea() {
@@ -296,8 +297,8 @@ export function stormGame(stage, { onWin, reduced = false }) {
       }));
       keep(gsap.delayedCall(2.8, () => {
         phase = 'won';
-        say('The storm is calmed!');
-        overlay('The sea is calm!', 'The crown is gone, but the storm has passed. Temasek lies ahead.', 'Continue', () => onWin());
+        say(tr('g1.win.title'));
+        overlay(tr('g1.win.title'), tr('g1.win'), tr('g.go'), () => onWin());
       }));
     }
 
@@ -307,11 +308,11 @@ export function stormGame(stage, { onWin, reduced = false }) {
       crownBtn.hidden = true;
       throwBtn.disabled = true;
       panel.querySelector('[data-captain]')?.remove();
-      say('The ship is sinking.');
+      say(tr('g1.lose.title'));
       overlay(
-        'The ship is sinking!',
-        'Too much water came aboard. Try again, and save your cargo for when the water rises high.',
-        'Try again',
+        tr('g1.lose.title'),
+        tr('g1.lose'),
+        tr('g.retry'),
         () => {
           assist = Math.min(assist + 1, 3);
           start();
@@ -358,7 +359,7 @@ export function stormGame(stage, { onWin, reduced = false }) {
       throwBtn.disabled = false;
       rain.start();
       sfx.thunder();
-      say('The storm begins. Water is coming in.');
+      say(tr('g1.begin'));
       throwBtn.focus();
     });
     throwBtn.addEventListener('click', nextCargo);

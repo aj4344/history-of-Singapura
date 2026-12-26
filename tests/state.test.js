@@ -16,7 +16,7 @@ async function loadWith(stored) {
 
 test('starts fresh when nothing is saved', async () => {
   const { state } = await loadWith(null);
-  assert.deepEqual(state, { completed: {}, muted: false });
+  assert.deepEqual(state, { completed: {}, muted: false, lang: 'en' });
 });
 
 test('survives corrupted or hand-edited save data', async () => {
@@ -26,6 +26,11 @@ test('survives corrupted or hand-edited save data', async () => {
     completeChapter(1, 2);
     assert.deepEqual(state.completed, { 1: { stars: 2 } }, bad);
   }
+});
+
+test('keeps a known language and drops an unknown one', async () => {
+  assert.equal((await loadWith('{"lang":"ta"}')).state.lang, 'ta');
+  assert.equal((await loadWith('{"lang":"xx"}')).state.lang, 'en');
 });
 
 test('keeps the best score and saves it', async () => {

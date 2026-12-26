@@ -4,6 +4,7 @@ import { titleScreen } from './screens/title.js';
 import { chaptersScreen } from './screens/chapters.js';
 import { chapterScreen } from './screens/chapter.js';
 import { chapterByNumber } from './content/chapters.js';
+import { loadLang, localize } from './core/i18n.js';
 import { unlockAudio } from './core/sfx.js';
 
 // Keep animations on real time even when frames are sparse (slow phones,
@@ -23,16 +24,18 @@ function route() {
 
   if (m) {
     const ch = chapterByNumber(Number(m[1]));
-    if (ch?.content) cleanup = chapterScreen(app, ch, Number(m[2] || 1) - 1);
+    if (ch?.content) cleanup = chapterScreen(app, localize(ch), Number(m[2] || 1) - 1);
     else location.replace('#/chapters');
   } else if (hash === '#/chapters') {
     cleanup = chaptersScreen(app);
   } else {
-    cleanup = titleScreen(app);
+    cleanup = titleScreen(app, route);
   }
   window.scrollTo(0, 0);
 }
 
-window.addEventListener('hashchange', route);
 document.addEventListener('pointerdown', unlockAudio, { once: true });
-route();
+loadLang().then(() => {
+  window.addEventListener('hashchange', route);
+  route();
+});

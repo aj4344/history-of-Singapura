@@ -188,13 +188,31 @@ const ARMS = {
   point: ['M5,-80 L34,-81 L34,-76 L5,-73 Z', 'M31.5,-78.5 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0'],
   raise: ['M5,-79 L19,-101 L23,-99 L9,-74 Z', 'M17.5,-102 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0'],
   spear: ['M6,-78 Q15,-70 19,-62 L16,-59 Q10,-66 3,-74 Z'],
+  rifle: ['M6,-78 Q15,-70 19,-62 L16,-59 Q10,-66 3,-74 Z'],
   open: ['M5,-79 L26,-66 L24,-62 L4,-72 Z', 'M23,-64 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0'],
 };
 
 const HEADS = {
   tengkolok: ['M-7.5,-89.5 L-7.5,-96 Q0,-101 7,-97 L12.5,-104.5 L9.5,-92.5 Q2,-91 -7.5,-89.5 Z'],
   bun: ['M-12.5,-92 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0'],
+  songkok: ['M-7.5,-91 L-6.5,-102 L8,-101 L9,-91.5 Z'],
+  tophat: ['M-11,-93 L13,-93 L13,-96 L8.5,-96 L8.5,-111 L-6.5,-111 L-6.5,-96 L-11,-96 Z'],
+  turban: ['M-9,-90 Q-13,-104 1,-106 Q15,-104 11,-92 Q1,-97 -9,-90 Z'],
+  helmet: ['M-13,-92 Q-8,-94 -7,-98 Q1,-107 9,-98 Q10,-94 15,-92 Z'],
+  cone: ['M-16,-90 L1,-107 L18,-90 Z'],
+  hair: ['M-8,-82 Q-13,-104 1,-104 Q11,-103 9.5,-94 Q0,-99 -3,-82 Z'],
   none: [],
+};
+
+// What each outfit adds over the legs.
+const DRESS = {
+  malay: [
+    'M-9,-52 L-14,-26 Q0,-21 15,-26 L10,-52 Z', // sampin (waist cloth)
+    'M-10,-52 L-17,-59 L-15.5,-60.5 L-8.5,-54 Z', // keris hilt
+  ],
+  coat: ['M-9,-54 L-15,-20 L-6,-23 L0,-46 L10,-52 Z'],
+  skirt: ['M-9,-54 L-15,-14 Q0,-10 15,-14 L10,-54 Z'],
+  plain: ['M-9,-52 L-9,-28 L10,-28 L10,-52 Z'],
 };
 
 /**
@@ -207,6 +225,7 @@ export function figure({
   flip = false,
   pose = 'stand',
   head = 'tengkolok',
+  dress = 'malay',
   crown = false,
   cape = false,
   beard = false,
@@ -216,12 +235,11 @@ export function figure({
   const parts = [
     'M-6,-30 L-8,0 L-1,0 L0,-30 Z', // back leg
     'M2,-30 L4,0 L12,0 L8,-30 Z', // front leg
-    'M-9,-52 L-14,-26 Q0,-21 15,-26 L10,-52 Z', // sampin (waist cloth)
     'M-8,-80 Q-11.5,-79 -11,-73 L-9,-50 L11,-50 L12,-73 Q12.5,-79 9,-80 Q0.5,-83 -8,-80 Z', // torso
     'M-2,-85 L3,-85 L3,-79 L-2,-79 Z', // neck
     'M-6,-90 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0', // head
     'M7,-92 L10.5,-88 L7,-86.5 Z', // nose
-    'M-10,-52 L-17,-59 L-15.5,-60.5 L-8.5,-54 Z', // keris hilt
+    ...(DRESS[dress] || DRESS.malay),
     ...(ARMS[pose] || ARMS.stand),
   ];
   if (!crown) parts.push(...(HEADS[head] || []));
@@ -230,6 +248,9 @@ export function figure({
   let extra = '';
   if (pose === 'spear') {
     extra += `<path d="M21,-124 L24,-114 L18,-114 Z M20.2,-114 L17.6,4 L19.6,4 L22.2,-114 Z" fill="${fill}"/>`;
+  }
+  if (pose === 'rifle') {
+    extra += `<path d="M20,-94 L22,-94 L22,-44 L25,-6 L18,-4 L18.5,-44 Z" fill="${fill}"/>`;
   }
   if (crown) {
     extra += `<path class="crown-shape" d="M-6.5,-95 L-8,-106 L-3,-101 L1,-112 L5,-101 L10,-106 L8.5,-95 Z" fill="${crownFill}" stroke="${C.ink}" stroke-width=".8"/>`;
@@ -243,7 +264,7 @@ function lerp(a, b, t) {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 }
 
-function sailPath(a, b, c, d, color, battens = 4) {
+export function sailPath(a, b, c, d, color, battens = 4) {
   let lines = '';
   for (let i = 1; i <= battens; i++) {
     const t = i / (battens + 1);
