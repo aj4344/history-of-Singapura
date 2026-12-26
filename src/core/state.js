@@ -2,6 +2,7 @@
 // previews), so every access is guarded and the game still runs without it.
 
 const KEY = 'singapura:v1';
+const LANG_CODES = ['en', 'ms', 'zh', 'ta'];
 
 // Saved data may be missing, old or hand-edited, so keep only well-formed values.
 function load() {
@@ -14,9 +15,9 @@ function load() {
         if (/^\d+$/.test(n) && stars >= 1 && stars <= 3) completed[n] = { stars: Math.round(stars) };
       }
     }
-    return { completed, muted: raw?.muted === true };
+    return { completed, muted: raw?.muted === true, lang: LANG_CODES.includes(raw?.lang) ? raw.lang : 'en' };
   } catch {
-    return { completed: {}, muted: false };
+    return { completed: {}, muted: false, lang: 'en' };
   }
 }
 

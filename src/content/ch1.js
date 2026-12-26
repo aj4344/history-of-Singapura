@@ -45,7 +45,7 @@ export default {
       art: () => naming('stand'),
       tag: 'legend',
       bubbles: [
-        { who: 'Demang Lebar Daun', text: 'Your Highness, I believe that beast was a singa: a lion!', x: 50, y: 7, w: 44, tail: 'right' },
+        { who: 'Demang Lebar Daun', text: 'Your Highness, I believe that beast was a singa: a lion!', x: 37, y: 7, w: 44, tail: 'right' },
       ],
     },
     {

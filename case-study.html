@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Case study: Singapura, Legends of the Lion City</title>
+    <meta name="description" content="How a comic story game about 700 years of Singapore's history was designed and built, with every scene drawn in code." />
+    <meta name="theme-color" content="#1B1411" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Cinzel+Decorative:wght@700;900&family=Comic+Neue:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="study">
+      <header class="study-head">
+        <p class="kicker">Case study</p>
+        <h1>Singapura: Legends of the Lion City</h1>
+        <p class="lede">A comic you can play. Seven chapters, seven mini-games and 700 years of Singapore's history, with every scene and sound made in code.</p>
+        <p><a class="btn btn-red" href="./">Play the game</a></p>
+      </header>
+
+      <figure class="wide" data-scene="1:9"><figcaption>Chapter 1. The prince names the island Singapura.</figcaption></figure>
+
+      <section>
+        <h2>The problem</h2>
+        <p>Singapore's best-known story is about a prince who saw a lion. Lions never lived in Singapore. It is easy to skip that, and just as easy to spoil the story with it.</p>
+        <p>This game tries to keep both: tell the legend with full drama, then show the player exactly where it stops and the evidence begins.</p>
+      </section>
+
+      <section>
+        <h2>Legend or History?</h2>
+        <p>Every scene carries a tag. Each chapter then ends with two columns, what people say and what the records show, with links to the sources and a three-question quiz.</p>
+        <div class="pair">
+          <figure data-scene="2:7"><figcaption><b class="tag legend">Legend</b> Badang throws a giant rock to the river mouth.</figcaption></figure>
+          <figure data-scene="2:8"><figcaption><b class="tag history">History</b> Workers find a real carved rock there in 1819.</figcaption></figure>
+        </div>
+        <p>Later chapters have no legend, so the card changes to "Story or Record?" and takes on common half-truths, such as "Raffles founded Singapore".</p>
+      </section>
+
+      <section>
+        <h2>Drawing in code</h2>
+        <p>The look borrows from wayang kulit, Southeast Asian shadow puppetry: dark silhouettes against glowing skies. That choice also solved a technical problem. Silhouettes are simple shapes, so a small kit of functions can draw them all as SVG: people, ships, palms, waves, buildings.</p>
+        <div class="trio">
+          <figure data-scene="3:2"><figcaption>Swordfish attack, 1300s</figcaption></figure>
+          <figure data-scene="4:7"><figcaption>The free port, 1820s</figcaption></figure>
+          <figure data-scene="7:6"><figcaption>Supertrees, today</figcaption></figure>
+        </div>
+        <p>The pictures on this page are not screenshots. They are drawn by the same code as the game. Sound effects are generated in the browser too, so there are no audio files.</p>
+      </section>
+
+      <section>
+        <h2>One mini-game per idea</h2>
+        <p>Each game lets the player do the thing the chapter is about.</p>
+        <table>
+          <thead><tr><th scope="col">Chapter</th><th scope="col">Game</th><th scope="col">What the player does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The Lion City</th><td>Storm Crossing</td><td>Gives up cargo, then the crown</td></tr>
+            <tr><th scope="row">The Strongman</th><td>The Great Throw</td><td>Times three lifts</td></tr>
+            <tr><th scope="row">Attack of the Swordfish</th><td>Banana-Trunk Wall</td><td>Blocks lanes with two trunks</td></tr>
+            <tr><th scope="row">The Free Port</th><td>Trading Stall</td><td>Serves traders, then sets the port tax</td></tr>
+            <tr><th scope="row">The Battle of Bukit Chandu</th><td>The Messenger</td><td>Makes choices; never fires a weapon</td></tr>
+            <tr><th scope="row">A Nation Is Born</th><td>Nation Builder</td><td>Shares too few teams between four needs</td></tr>
+            <tr><th scope="row">The Lion City Today</th><td>Hawker Match</td><td>Pairs dishes with their names</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <figure class="wide" data-scene="5:6"><figcaption>Chapter 5. The war chapter has no shooting. Its game is about carrying letters home.</figcaption></figure>
+
+      <section>
+        <h2>For more players</h2>
+        <ul>
+          <li><b>Four languages.</b> English, Malay, Chinese and Tamil. A language loads only when it is chosen.</li>
+          <li><b>Keyboard and screen reader support.</b> Every scene is described, focus follows the story, and every game can be played without a mouse.</li>
+          <li><b>Reduced motion.</b> Decorative animation switches off when the device asks for it.</li>
+          <li><b>No dead ends.</b> Losing a game makes the next try easier or explains what to change.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>By the numbers</h2>
+        <dl class="numbers">
+          <div><dt>Story scenes</dt><dd>52</dd></div>
+          <div><dt>Mini-games</dt><dd>7</dd></div>
+          <div><dt>Source links</dt><dd>36</dd></div>
+          <div><dt>Bitmap or audio files</dt><dd>0</dd></div>
+        </dl>
+        <p>Built with JavaScript, SVG, Web Audio, GSAP and Vite. The first load is under 100 KB of compressed code, plus web fonts.</p>
+      </section>
+
+      <section>
+        <h2>What is still open</h2>
+        <ul>
+          <li>The translations are drafts and need a fluent speaker's review. The game says so on its title screen.</li>
+          <li>The game has not been tested with players yet. That comes next.</li>
+        </ul>
+        <p><a class="btn btn-red" href="./">Play the game</a></p>
+      </section>
+    </main>
+    <script type="module" src="/src/case-study.js"></script>
+  </body>
+</html>

@@ -157,6 +157,12 @@ button {
   position: relative;
 }
 
+/* Text on a panel is sized in cqw, so it scales with the panel, not the window. */
+.panel-wrap,
+.game {
+  container-type: inline-size;
+}
+
 .panel {
   position: relative;
   width: 100%;
@@ -226,7 +232,7 @@ button {
   border-radius: 4px;
   box-shadow: var(--shadow);
   font-weight: 700;
-  font-size: clamp(14px, 1.75vw, 19px);
+  font-size: clamp(14px, 1.8cqw, 19px);
   line-height: 1.35;
 }
 
@@ -257,7 +263,7 @@ button {
   border-radius: 22px;
   box-shadow: var(--shadow);
   font-weight: 700;
-  font-size: clamp(13px, 1.7vw, 18px);
+  font-size: clamp(13px, 1.75cqw, 18px);
   line-height: 1.3;
 }
 
@@ -305,7 +311,7 @@ button {
   position: absolute;
   z-index: 3;
   font-family: var(--f-sfx);
-  font-size: clamp(34px, 7vw, 82px);
+  font-size: clamp(34px, 7.8cqw, 82px);
   line-height: 1;
   color: var(--gold);
   -webkit-text-stroke: 2px var(--ink);
@@ -316,7 +322,7 @@ button {
 }
 
 .sfx.small {
-  font-size: clamp(24px, 4.4vw, 52px);
+  font-size: clamp(24px, 5cqw, 52px);
 }
 
 .tag {
@@ -331,7 +337,7 @@ button {
   border: 2.5px solid var(--ink);
   border-radius: 999px;
   font-family: var(--f-sfx);
-  font-size: clamp(14px, 1.6vw, 18px);
+  font-size: clamp(14px, 1.7cqw, 18px);
   letter-spacing: 1px;
   box-shadow: 3px 3px 0 var(--ink);
 }
@@ -368,9 +374,13 @@ button {
 .topbar h1 {
   font-family: var(--f-title);
   font-size: clamp(18px, 2.6vw, 28px);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Focused by script when a screen changes; not a control, so no ring. */
+[tabindex='-1']:focus {
+  outline: none;
 }
 
 .dots {
@@ -440,7 +450,7 @@ button {
 .logo {
   font-family: var(--f-title);
   font-weight: 900;
-  font-size: clamp(36px, 8.5vw, 104px);
+  font-size: clamp(36px, 9.9cqw, 104px);
   letter-spacing: 0.04em;
   line-height: 1;
   color: var(--gold);
@@ -452,7 +462,7 @@ button {
 .logo-sub {
   margin-top: 6px;
   font-family: var(--f-sfx);
-  font-size: clamp(18px, 3vw, 34px);
+  font-size: clamp(18px, 3.3cqw, 34px);
   letter-spacing: 3px;
   color: var(--cream);
   text-shadow: 3px 3px 0 var(--ink);
@@ -512,7 +522,7 @@ button {
   font-size: 16px;
 }
 
-.chapter-card h3 {
+.chapter-card h2 {
   font-family: var(--f-title);
   font-size: 19px;
   line-height: 1.15;
@@ -535,9 +545,18 @@ button {
 
 .chapter-card.locked {
   cursor: not-allowed;
-  background: #cdbfa9;
-  filter: saturate(0.25);
-  opacity: 0.8;
+  background: #cfc6b8;
+}
+
+.chapter-card.locked svg {
+  filter: grayscale(0.8);
+}
+
+/* Small labels need full-strength ink on the dimmed card. */
+.chapter-card.locked .num,
+.chapter-card.locked .era {
+  color: var(--ink);
+  opacity: 1;
 }
 
 .chapter-card .stars {
@@ -664,6 +683,19 @@ button {
   justify-content: flex-start;
   text-align: left;
   min-height: 58px;
+  /* Text and background change together, or the answer blinks out mid-fade. */
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+/* The mark means the answer doesn't rely on color alone. */
+.quiz-options .btn.right::after {
+  content: '✓';
+  margin-left: auto;
+}
+
+.quiz-options .btn.wrong::after {
+  content: '✗';
+  margin-left: auto;
 }
 
 .quiz-options .btn.right {
@@ -892,7 +924,504 @@ button {
   pointer-events: none;
 }
 
+/* ---------- Mini-games, chapters 2-7 ---------- */
+/* While a card is open the panel may grow, so long text is never cut off. */
+.game .panel:has(.overlay) {
+  aspect-ratio: auto;
+  display: flex;
+}
+
+.game .panel .overlay {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 62.5cqw;
+}
+
+.g-stall .panel .overlay,
+.g-msg .panel .overlay,
+.g-build .panel .overlay {
+  min-height: 50cqw;
+}
+
+.play {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+}
+
+.chips {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 4%;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.chip {
+  padding: 3px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--f-sfx);
+  font-size: clamp(14px, 1.9cqw, 19px);
+  letter-spacing: 1px;
+}
+
+.goal {
+  position: absolute;
+  left: 50%;
+  top: 5%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  margin: 0;
+  padding: 6px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: clamp(14px, 2cqw, 20px);
+  text-align: center;
+}
+
+.goal:empty {
+  display: none;
+}
+
+/* Chapter 2: power meter */
+.g-throw .panel {
+  cursor: pointer;
+}
+
+.power {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 6%;
+  height: 30px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--cream);
+  box-shadow: var(--shadow);
+}
+
+.power-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--gold);
+  border-inline: 3px solid var(--ink);
+}
+
+.power-mark {
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  width: 8px;
+  margin-left: -4px;
+  background: var(--red);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+
+/* Chapter 3: lanes sit over the four rows of the scene */
+.lanes {
+  position: absolute;
+  inset: 18.5% 0 5% 0;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+}
+
+.lane {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  text-align: right;
+}
+
+.lane:hover {
+  background: rgba(246, 235, 217, 0.1);
+}
+
+.lane:focus-visible {
+  outline-offset: -4px;
+}
+
+.lane-n {
+  display: inline-block;
+  width: 30px;
+  margin-right: 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--f-sfx);
+  font-size: 18px;
+  line-height: 25px;
+  text-align: center;
+}
+
+.g-wall .controls {
+  justify-content: center;
+}
+
+/* Chapter 4: order bubble and goods */
+.order {
+  position: absolute;
+  right: 3%;
+  top: 5%;
+  width: 46%;
+  padding: 10px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: clamp(13px, 1.75cqw, 18px);
+  line-height: 1.3;
+}
+
+.g-stall .chips {
+  top: auto;
+  bottom: 4%;
+}
+
+.order .who {
+  display: block;
+  font-family: var(--f-sfx);
+  letter-spacing: 1px;
+  font-weight: 400;
+  color: var(--red);
+}
+
+.order-goods {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.order-goods svg {
+  display: block;
+  width: clamp(30px, 5cqw, 50px);
+}
+
+.order-goods .given {
+  opacity: 0.25;
+}
+
+.patience {
+  display: block;
+  height: 10px;
+  margin-top: 6px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.patience span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--teal);
+}
+
+.goods {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.good {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 2px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.good:hover {
+  background: var(--gold-l);
+}
+
+.good > svg {
+  width: 40px;
+  height: 40px;
+}
+
+.good .key {
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  font-family: var(--f-sfx);
+  font-weight: 400;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Wider scene, leaving room below for words and controls. */
+.g-stall .panel,
+.g-msg .panel,
+.g-build .panel {
+  aspect-ratio: 2 / 1;
+}
+
+/* Chapter 5: story text and choices */
+.story {
+  flex: 1;
+  min-height: 118px;
+  text-align: center;
+}
+
+.story p {
+  margin: 0 0 10px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.story .btn {
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0;
+}
+
+/* Chapter 6: the four needs */
+.g-build .goal {
+  top: 17%;
+}
+
+.end-round {
+  position: absolute;
+  right: 3%;
+  bottom: 5%;
+}
+
+.needs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.need {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 8px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.need.ok {
+  background: var(--gold-l);
+}
+
+.need > svg {
+  width: 40px;
+}
+
+.pips {
+  display: flex;
+  gap: 4px;
+}
+
+.pips i {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+
+.pips .on {
+  background: var(--teal);
+}
+
+/* The goal is level 3, so the third box is drawn heavier. */
+.pips .goal-pip {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+}
+
+.steps {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.step {
+  width: 44px;
+  height: 36px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--red);
+  color: var(--cream);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.step[data-take] {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.step[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Chapter 7: matching cards */
+.tiles {
+  position: absolute;
+  inset: 4%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2%;
+}
+
+.tile {
+  min-width: 0;
+  min-height: 0;
+  padding: 4px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: var(--red);
+  color: var(--gold-l);
+  font-family: var(--f-sfx);
+  font-size: clamp(26px, 5cqw, 48px);
+  cursor: pointer;
+}
+
+.tile.open {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.tile.open span {
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: clamp(14px, 2.5cqw, 24px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.tile svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tile.done {
+  background: var(--gold-l);
+}
+
+.dish {
+  flex: 1;
+  margin: 0;
+  min-height: 46px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+/* ---------- Languages ---------- */
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lang {
+  min-height: 40px;
+  padding: 4px 12px;
+  border: 2px solid var(--cream);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.lang[aria-pressed='true'] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.credits a {
+  color: inherit;
+}
+
+/* The comic fonts have no Chinese or Tamil letters. */
+:root:lang(zh) {
+  --f-title: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --f-sfx: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --f-body: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+:root:lang(ta) {
+  --f-title: 'Noto Sans Tamil', 'Tamil Sangam MN', 'Nirmala UI', sans-serif;
+  --f-sfx: 'Noto Sans Tamil', 'Tamil Sangam MN', 'Nirmala UI', sans-serif;
+  --f-body: 'Noto Sans Tamil', 'Tamil Sangam MN', 'Nirmala UI', sans-serif;
+}
+
+/* Tamil words are long, so text runs smaller to fit the panels. */
+:root:lang(ta) .btn {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+:root:lang(ta) .caption,
+:root:lang(ta) .bubble,
+:root:lang(ta) .order {
+  font-size: clamp(12px, 1.45cqw, 16px);
+}
+
+:root:lang(ta) .sfx {
+  font-size: clamp(24px, 5cqw, 52px);
+}
+
+.logo {
+  font-family: 'Cinzel Decorative', Georgia, serif;
+}
+
 /* ---------- Responsive ---------- */
+/* Shrink panels on short windows so the buttons stay in view. 190px covers
+   everything around the 16:10 panel; 32px is the screen's side padding.
+   Below 640px wide the text would crowd the art, so very short windows scroll. */
+@media (min-width: 701px) {
+  .title-screen,
+  .chapter:has(.panel) {
+    max-width: clamp(672px, calc((100vh - 190px) * 1.6 + 32px), 1080px);
+    max-width: clamp(672px, calc((100dvh - 190px) * 1.6 + 32px), 1080px);
+  }
+}
+
 @media (max-width: 700px) {
   .screen {
     padding: 12px;
@@ -943,6 +1472,80 @@ button {
 
   .hide-sm {
     display: none;
+  }
+
+  .g-stall .panel,
+  .g-msg .panel,
+  .g-build .panel {
+    aspect-ratio: 4 / 3;
+  }
+
+  .goods {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .needs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .need {
+    padding: 6px;
+  }
+
+  .step {
+    width: 40px;
+    height: 40px;
+  }
+
+  .pips {
+    gap: 2px;
+  }
+
+  .pips i {
+    width: 11px;
+    height: 11px;
+  }
+
+  .game .panel .overlay {
+    min-height: 100cqw;
+  }
+
+  .g-stall .panel .overlay,
+  .g-msg .panel .overlay,
+  .g-build .panel .overlay {
+    min-height: 75cqw;
+  }
+
+  .order {
+    width: 58%;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+  }
+
+  .g-hawker .controls {
+    flex-direction: column;
+  }
+
+  /* Translated labels take two lines here, so the event card starts lower. */
+  .g-build .goal {
+    top: 23%;
+  }
+
+  .g-build .chip {
+    border-radius: 14px;
+    letter-spacing: 0;
+    line-height: 1.15;
+  }
+
+  .langs {
+    gap: 4px;
+  }
+
+  .lang {
+    padding: 4px 8px;
   }
 }
 

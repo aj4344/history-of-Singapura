@@ -15,7 +15,7 @@ A short, beautiful web comic game about Singapore's history. Free to build, free
 - Mini-games use DOM/SVG with pointer events. Add Phaser only if a chapter needs physics.
 - Hash routes: `#/`, `#/chapters`, `#/chapter/1`.
 - Progress saved in `localStorage`.
-- Budgets: JS under 100 KB gzipped, each chapter under 2 MB. (M1 build: 46 KB JS + 4 KB CSS gzipped.)
+- Budgets: JS under 100 KB gzipped, each chapter under 2 MB. (Now: 82 KB JS + 5 KB CSS gzipped for the game, all seven chapters.)
 
 ## Standards
 - Every scene is tagged **Legend** or **History**.
@@ -28,11 +28,13 @@ A short, beautiful web comic game about Singapore's history. Free to build, free
 |---|---|---|
 | M0 | Concept, chapter list, repo | ✅ Done |
 | M1 | Playable demo: title, chapter map, comic engine, Chapter 1 + storm mini-game, Legend/History card, quiz | ✅ Done |
-| M2 | Deploy to Vercel, synthesized sound, playtest with 5 people | ⬜ |
-| M3 | Ch 2 Badang (rock-throw meter), Ch 3 Swordfish (banana-trunk wall) | ⬜ |
-| M4 | Ch 4 1819 free port (spice stall), Ch 5 1942 Bukit Chandu (story choices) | ⬜ |
-| M5 | Ch 6 1965 (nation builder), Ch 7 Today (hawker food match) | ⬜ |
-| M6 | Malay / 中文 / தமிழ் text, accessibility audit, case-study page for resume | ⬜ |
+| M2 | Synthesized sound ✅, deploy to Vercel ⬜, playtest with 5 people ⬜ | Part done |
+| M3 | Ch 2 Badang (rock-throw meter), Ch 3 Swordfish (banana-trunk wall) | ✅ Done |
+| M4 | Ch 4 1819 free port (spice stall), Ch 5 1942 Bukit Chandu (story choices) | ✅ Done |
+| M5 | Ch 6 1965 (nation builder), Ch 7 Today (hawker food match) | ✅ Done |
+| M6 | Malay / 中文 / தமிழ் text, accessibility audit, case-study page for resume | ✅ Built; translations need a fluent speaker's check |
+
+The scripts for chapters 2-7 are in `src/content/`.
 
 ## Chapter 1 script (The Lion City, c. 1300)
 1. Bintan at dusk: Prince Sang Nila Utama goes hunting. *(Legend)*
