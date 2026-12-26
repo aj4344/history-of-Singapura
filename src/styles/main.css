@@ -446,7 +446,7 @@ button {
 .logo {
   font-family: var(--f-title);
   font-weight: 900;
-  font-size: clamp(36px, 8.5vw, 104px);
+  font-size: clamp(36px, 9.9cqw, 104px);
   letter-spacing: 0.04em;
   line-height: 1;
   color: var(--gold);
@@ -458,7 +458,7 @@ button {
 .logo-sub {
   margin-top: 6px;
   font-family: var(--f-sfx);
-  font-size: clamp(18px, 3vw, 34px);
+  font-size: clamp(18px, 3.3cqw, 34px);
   letter-spacing: 3px;
   color: var(--cream);
   text-shadow: 3px 3px 0 var(--ink);
@@ -899,10 +899,11 @@ button {
 }
 
 /* ---------- Responsive ---------- */
-/* Shrink story and game panels on short windows so the buttons stay in view.
-   190px is everything around the 16:10 panel; 32px is the screen's side padding.
+/* Shrink panels on short windows so the buttons stay in view. 190px covers
+   everything around the 16:10 panel; 32px is the screen's side padding.
    Below 640px wide the text would crowd the art, so very short windows scroll. */
 @media (min-width: 701px) {
+  .title-screen,
   .chapter:has(.panel) {
     max-width: clamp(672px, calc((100vh - 190px) * 1.6 + 32px), 1080px);
     max-width: clamp(672px, calc((100dvh - 190px) * 1.6 + 32px), 1080px);
