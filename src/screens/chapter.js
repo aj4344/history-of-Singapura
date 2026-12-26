@@ -91,6 +91,8 @@ export function chapterScreen(app, ch, startAt = 0) {
   function showStep(dir = 1) {
     if (!alive) return; // the player left this screen mid page-turn
     stopAnims();
+    // Redrawing the stage drops focus, so hand it to the matching new button.
+    const refocus = mode !== 'panel' || stage.contains(document.activeElement);
     const p = panels[idx];
     if (p.game) {
       mode = 'game';
@@ -115,6 +117,7 @@ export function chapterScreen(app, ch, startAt = 0) {
     stage.querySelector('.panel').addEventListener('click', next);
     stage.querySelector('[data-next]').addEventListener('click', next);
     stage.querySelector('[data-prev]').addEventListener('click', prev);
+    if (refocus) stage.querySelector(dir < 0 && idx > 0 ? '[data-prev]' : '[data-next]').focus({ preventScroll: true });
 
     const said = [p.caption, ...(p.bubbles || []).map((b) => `${b.who}: ${b.text}`), p.sfx?.text].filter(Boolean);
     live.textContent = t('panel.live', { n: idx + 1, total: panels.length, text: plain(said.join(' ')) });
@@ -144,7 +147,7 @@ export function chapterScreen(app, ch, startAt = 0) {
         onStart: sfx.pop,
       }, 0.6 + k * 0.8);
     });
-    drift = gsap.timeline({ defaults: { duration: 10, ease: 'none' } });
+    drift = gsap.timeline({ defaults: { duration: 5, ease: 'sine.out' } }); // stops within 5 seconds (WCAG 2.2.2)
     drift
       .fromTo(svg.querySelectorAll('.l-back'), { x: -5 }, { x: 5 }, 0)
       .fromTo(svg.querySelectorAll('.l-mid'), { x: -10 }, { x: 10 }, 0)
@@ -198,7 +201,7 @@ export function chapterScreen(app, ch, startAt = 0) {
 
   function onKey(e) {
     if (mode !== 'panel') return;
-    if (e.target.closest?.('button, a')) return; // let focused controls handle their own keys
+    if (!e.key.startsWith('Arrow') && e.target.closest?.('button, a')) return; // focused controls handle Space and Enter
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
       next();
@@ -217,7 +220,7 @@ export function chapterScreen(app, ch, startAt = 0) {
     render(
       stage,
       `<div class="card facts">
-        <h2 class="card-title">${t(`facts.title${v}`)}</h2>
+        <h2 class="card-title" tabindex="-1">${t(`facts.title${v}`)}</h2>
         <p class="lead">${t(`facts.lead${v}`)}</p>
         <div class="vs-grid">
           <section class="vs-col legend"><header>${icons.scroll} ${t(`facts.legend${v}`)}</header><ul>${facts.legend.map(li).join('')}</ul></section>
@@ -236,6 +239,7 @@ export function chapterScreen(app, ch, startAt = 0) {
     stage.querySelector('[data-quiz]').addEventListener('click', () => showQuiz(0, 0));
     live.textContent = `${t(`facts.title${v}`)} ${t('facts.live')}`;
     if (!reduced) gsap.from('.vs-col', { y: 20, opacity: 0, duration: 0.45, stagger: 0.15 });
+    stage.querySelector('.card-title').focus({ preventScroll: true });
     stage.querySelector('.card-title').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }
 
@@ -295,7 +299,7 @@ export function chapterScreen(app, ch, startAt = 0) {
       stage,
       `<div class="card badge-wrap">
         ${seal()}
-        <h2 class="card-title">${t('done.title')}</h2>
+        <h2 class="card-title" tabindex="-1">${t('done.title')}</h2>
         ${starsMarkup(stars, 'big-stars')}
         <p>${t('done.text', { score, total: quiz.length })}</p>
         <p class="teaser">${teaser}</p>
@@ -311,6 +315,7 @@ export function chapterScreen(app, ch, startAt = 0) {
     });
     sfx.chime();
     live.textContent = t('done.live', { n: stars });
+    stage.querySelector('.card-title').focus({ preventScroll: true });
     if (!reduced) {
       gsap.from('.badge-wrap .seal', { scale: 0, rotation: -120, duration: 0.8, ease: 'back.out(1.6)' });
       gsap.from('.big-stars', { scale: 0, duration: 0.5, delay: 0.4, ease: 'back.out(3)' });

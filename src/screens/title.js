@@ -29,9 +29,10 @@ export function titleScreen(app, reload) {
           </div>
         </div>
       </div>
-      <p class="credits">${t('title.credits')} <a href="./case-study.html">${t('title.making')}</a>${t('title.review') ? `<br>${t('title.review')}` : ''}</p>
+      <p class="credits">${t('title.credits')} <a href="./case-study.html" hreflang="en">${t('title.making')}</a>${t('title.review') ? `<br>${t('title.review')}` : ''}</p>
     </div>`,
   );
+  app.querySelector('.art svg').setAttribute('aria-label', t('title.scene'));
   wireMute(app);
   app.querySelectorAll('[data-lang]').forEach((b) =>
     b.addEventListener('click', async () => {
@@ -48,7 +49,8 @@ export function titleScreen(app, reload) {
   tl.from('.logo', { y: -30, opacity: 0, duration: 0.8, ease: 'power3.out' })
     .from('.logo-sub', { y: -10, opacity: 0, duration: 0.5 }, '-=0.4')
     .from('.title-actions .btn', { y: 20, opacity: 0, duration: 0.4, stagger: 0.12 }, '-=0.2');
-  const drift = gsap.timeline({ repeat: -1, yoyo: true, defaults: { ease: 'sine.inOut', duration: 7 } });
+  // Drifting art stops within 5 seconds (WCAG 2.2.2).
+  const drift = gsap.timeline({ defaults: { ease: 'sine.out', duration: 5 } });
   drift
     .fromTo(svg.querySelectorAll('.l-back'), { x: -6 }, { x: 6 }, 0)
     .fromTo(svg.querySelectorAll('.l-mid'), { x: -12 }, { x: 12 }, 0)

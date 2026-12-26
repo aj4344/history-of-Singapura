@@ -24,10 +24,10 @@ function card(c) {
   else if (c.content) status = `<span class="status">${icons.lock} ${t('map.locked', { n: c.n - 1 })}</span>`;
   else status = `<span class="status">${icons.lock} ${t('map.soon')}</span>`;
 
-  const inner = `${roundel(c.icon)}<span class="num">${t('chapter.n', { n: c.n })}</span><h3>${c.title}</h3><span class="era">${c.era}</span>${status}`;
+  const inner = `${roundel(c.icon)}<span class="num">${t('chapter.n', { n: c.n })}</span><h2>${c.title}</h2><span class="era">${c.era}</span>${status}`;
   return open
     ? `<a class="chapter-card" href="#/chapter/${c.n}">${inner}</a>`
-    : `<div class="chapter-card locked" aria-disabled="true">${inner}</div>`;
+    : `<div class="chapter-card locked">${inner}</div>`;
 }
 
 export function chaptersScreen(app) {

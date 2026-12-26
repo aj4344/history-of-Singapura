@@ -1,1 +1,329 @@
-export default { ui: {}, chapters: {} };
+// Bahasa Melayu. Draft translation: not yet checked by a fluent speaker.
+const N = null; // game panels have no text here
+
+const ui = {
+  'home': 'Laman utama', 'mute': 'Senyapkan bunyi', 'back': 'Kembali', 'next': 'Seterusnya',
+  'hint.panel': 'Ketik panel atau tekan →', 'chapter.n': 'Bab {n}', 'back.chapters': 'Kembali ke senarai bab',
+  'panel.live': 'Panel {n} daripada {total}. {text}', 'tag.legend': 'Legenda', 'tag.history': 'Sejarah',
+
+  'title.sub': 'Legenda Kota Singa', 'title.scene': 'Seekor singa berdiri di atas batu di hadapan matahari terbenam. Sebuah kapal belayar melintasi laut.',
+  'title.begin': 'Mulakan perjalanan', 'title.continue': 'Teruskan perjalanan', 'title.chapters': 'Bab',
+  'title.credits': 'Sejarah Singapura dalam bentuk komik, dari raja pertama hingga kota moden. Setiap babak ditanda <b>Legenda</b> atau <b>Sejarah</b>.',
+  'title.making': 'Cara ia dibuat', 'title.lang': 'Bahasa',
+  'title.review': 'Terjemahan ini belum disemak oleh penutur fasih.',
+
+  'map.eyebrow': '700 tahun sejarah', 'map.title': 'Pilih bab', 'map.play': 'Main sekarang', 'map.soon': 'Akan datang', 'map.locked': 'Tamatkan bab {n}', 'stars': '{n} daripada 3 bintang',
+
+  'facts.title': 'Legenda atau Sejarah?', 'facts.lead': 'Sebahagian cerita ini legenda dan sebahagian lagi dibuktikan. Inilah cara membezakannya.',
+  'facts.legend': 'Kata legenda', 'facts.history': 'Penemuan ahli sejarah',
+  'facts.title2': 'Cerita atau Rekod?', 'facts.lead2': 'Peristiwa ini benar-benar berlaku, tetapi cara orang menceritakannya kadangkala tidak lengkap. Dialog dalam babak ini hanya rekaan.',
+  'facts.legend2': 'Orang sering berkata', 'facts.history2': 'Rekod menunjukkan',
+  'facts.sources': 'Sumber:', 'facts.story': 'Cerita', 'facts.quiz': 'Jawab kuiz', 'facts.live': 'Baca faktanya, kemudian jawab kuiz.',
+
+  'quiz.n': 'Soalan {n} daripada {total}', 'quiz.right': 'Betul!', 'quiz.wrong': 'Kurang tepat.', 'quiz.next': 'Soalan seterusnya', 'quiz.result': 'Lihat keputusan',
+  'done.title': 'Bab tamat!', 'done.text': 'Anda memperoleh <b>Mohor Singa</b> dan menjawab {score} daripada {total} soalan dengan betul.',
+  'done.next': 'Seterusnya: Bab {n}, <b>{title}</b>', 'done.all': 'Anda telah menjelajahi 700 tahun sejarah Singapura. <b>Majulah Singapura!</b>',
+  'done.again': 'Baca semula', 'done.play': 'Main bab {n}', 'done.live': 'Bab tamat. {n} daripada 3 bintang.',
+
+  'g.start': 'Mula', 'g.retry': 'Cuba lagi', 'g.go': 'Teruskan',
+
+  'g1.title': 'Merentas Ribut', 'g1.scene': 'Merentas Ribut. Kapal putera raja dilambung ribut. Buang muatan ke laut supaya kapal terus terapung.',
+  'g1.intro': 'Ombak memenuhi kapal! Buang muatan ke laut supaya kapal terus terapung.',
+  'g1.tip': '<b>Petua:</b> setiap muatan yang dibuang mengurangkan air, jadi jangan bazirkannya ketika kapal masih kering.',
+  'g1.start': 'Belayar!', 'g1.water': 'AIR', 'g1.meter': 'Air dalam kapal', 'g1.throw': 'Buang muatan ({n})', 'g1.empty': 'Muatan habis',
+  'g1.hint': 'Ketik muatan, atau tekan 1–5', 'g1.crown': 'Serahkan mahkota', 'g1.crownhit': 'Serahkan mahkota kepada laut',
+  'g1.item': 'Buang {item} ke laut (kekunci {n})', 'g1.sack': 'guni beras', 'g1.jar': 'tempayan porselin', 'g1.chest': 'peti harta', 'g1.spice': 'kotak rempah', 'g1.gong': 'gong gangsa',
+  'g1.thrown': 'Anda membuang {item} ke laut. Tinggal {n}.', 'g1.captain': 'Nakhoda',
+  'g1.plea': 'Tuanku! Ribut tidak mahu reda. Laut mahukan sesuatu yang berharga… mahkota Tuanku!',
+  'g1.plea.live': 'Nakhoda berkata: laut mahukan mahkota. Tekan C atau butang Serahkan mahkota.',
+  'g1.offered': 'Anda menyerahkan mahkota kepada laut.', 'g1.begin': 'Ribut bermula. Air mula masuk.',
+  'g1.win.title': 'Laut sudah tenang!', 'g1.win': 'Mahkota telah hilang, tetapi ribut sudah berlalu. Temasek di hadapan.',
+  'g1.lose.title': 'Kapal sedang tenggelam!', 'g1.lose': 'Terlalu banyak air masuk. Cuba lagi, dan simpan muatan sehingga air naik tinggi.',
+
+  'g2.title': 'Lontaran Hebat', 'g2.scene': 'Badang berdiri di sebelah batu besar sambil orang ramai menonton.',
+  'g2.intro': 'Si pendekar hanya mampu mengangkat batu hingga ke lutut. Kini giliran Badang!',
+  'g2.tip': 'Tekan butang apabila penanda berada dalam <b>zon emas</b>. Setiap kali tersasar, zon menjadi lebih lebar.',
+  'g2.start': 'Pegang batu!', 'g2.power': 'Kuasa', 'g2.b1': 'Angkat!', 'g2.b2': 'Tinggi lagi!', 'g2.b3': 'Lontar!', 'g2.hint': 'Ketik, atau tekan Space',
+  'g2.s1': 'Angkat batu dari tanah.', 'g2.s2': 'Junjung batu ke atas kepala.', 'g2.s3': 'Sekarang lontar ke sungai!', 'g2.miss': 'Tergelincir! Tunggu zon emas.',
+  'g2.win.title': 'Hebatnya lontaran itu!', 'g2.win': 'Batu itu terbang melepasi bukit ke arah muara sungai. Si pendekar menundukkan kepala.',
+
+  'g3.title': 'Kubu Batang Pisang', 'g3.scene': 'Pantai di sebelah kiri dan laut di sebelah kanan, dengan empat lorong tempat todak boleh melompat ke darat.',
+  'g3.intro': 'Todak melompat ke arah kampung! Pasang batang pisang di lorong yang dituju.',
+  'g3.tip': 'Anda hanya boleh memasang <b>dua batang</b> serentak. Lihat percikan air untuk tahu lorong seterusnya.',
+  'g3.start': 'Bina kubu!', 'g3.lane': 'Pasang batang di lorong {n} (kekunci {n})', 'g3.caught': 'Tersangkut: {n}/{total}', 'g3.safe': 'Kampung: {n}',
+  'g3.hint': 'Ketik lorong, atau tekan 1–4', 'g3.warn': 'Lorong {n}!', 'g3.hit': 'Tersangkut!', 'g3.through': 'Seekor terlepas!',
+  'g3.win.title': 'Kampung selamat!', 'g3.win': 'Muncung todak tersangkut pada batang pisang yang lembut. Idea budak itu berjaya.',
+  'g3.lose.title': 'Terlalu banyak yang terlepas!', 'g3.lose': 'Cuba lagi. Kali ini todak datang lebih perlahan.',
+
+  'g4.title': 'Gerai Dagang', 'g4.scene': 'Sebuah gerai dagang di pelabuhan dengan kapal di belakangnya.',
+  'g4.intro': 'Kapal berpusu-pusu tiba! Berikan setiap pedagang barang yang diminta.',
+  'g4.tip': 'Baca pesanan, kemudian ketik barang itu. Pedagang yang bosan menunggu akan datang semula nanti.',
+  'g4.start': 'Buka gerai!', 'g4.hint': 'Ketik barang, atau tekan 1–6', 'g4.wants': 'Saya mahu {items}.', 'g4.served': 'Dilayan: {n}/{total}', 'g4.time': 'Kesabaran',
+  'g4.no': 'Itu tiada dalam senarai.', 'g4.thanks': 'Terima kasih! Dagangan yang baik!', 'g4.late': 'Saya akan datang semula.',
+  'g4.pepper': 'lada', 'g4.gambier': 'gambir', 'g4.tea': 'teh', 'g4.silk': 'sutera', 'g4.porcelain': 'porselin', 'g4.cotton': 'kain kapas',
+  'g4.t1': 'Nakhoda Bugis', 'g4.t2': 'Nakhoda jong Cina', 'g4.t3': 'Saudagar India', 'g4.t4': 'Pedagang Arab', 'g4.t5': 'Saudagar British',
+  'g4.ask': 'Satu lagi soalan. Berapakah cukai pelabuhan untuk kapal saya?', 'g4.a1': 'Separuh muatan', 'g4.a2': 'Sepuluh syiling perak', 'g4.a3': 'Tiada. Ini pelabuhan bebas!',
+  'g4.awrong': 'Kalau begitu saya akan ke pelabuhan lain! Anda pasti?', 'g4.win.title': 'Berita tersebar!', 'g4.win': 'Tiada cukai pelabuhan! Setiap nakhoda yang mendengarnya menghala ke Singapura.',
+
+  'g5.title': 'Pembawa Pesan', 'g5.intro': 'Anda seorang pembawa pesan muda di permatang. Tiada pertempuran dalam permainan ini, hanya pilihan.',
+  'g5.tip': 'Pembawa pesan dan sarjan itu <b>rekaan</b>. Pertempuran di sekeliling mereka benar-benar berlaku.', 'g5.start': 'Mula', 'g5.sgt': 'Sarjan',
+  'g5.n1': 'Talian telefon terputus. Sarjan memberi anda nota untuk askar di bukit. Jalan mana yang anda pilih?',
+  'g5.n1.a': 'Ikut permatang terbuka. Lebih cepat.', 'g5.n1.b': 'Melalui pokok-pokok. Lebih lambat.',
+  'g5.n1.ra': 'Anda berlari sehingga tercungap-cungap. Seorang askar menarik anda ke dalam rumput. "Tunduk, dik!" Anda tiba dengan menggigil, tetapi nota itu selamat.',
+  'g5.n1.rb': 'Anda bergerak dari pokok ke pokok dan berhenti mendengar. Lebih lama, tetapi tiada siapa nampak. Nota itu selamat.',
+  'g5.n2': 'Askar berpakaian seragam Punjabi, pasukan sekutu, mara di jalan. Tetapi mereka berbaris empat sebaris. Askar British dan Melayu berbaris tiga sebaris.',
+  'g5.n2.a': 'Beritahu sarjan segera.', 'g5.n2.b': 'Lambai kepada mereka. Mereka nampak mesra.',
+  'g5.n2.ra': 'Sarjan melihat, lalu mengira barisan. "Tajam mata kamu. Itu bukan orang kita." Amaran disampaikan kepada semua.',
+  'g5.n2.rb': 'Sarjan memegang lengan anda. "Kira barisannya," bisiknya. "Empat. Itu bukan orang kita." Amaran disampaikan kepada semua.',
+  'g5.n3': 'Hari panas, dan anda hanya ada sebotol air. Seorang askar yang cedera berehat di bawah pokok. Apakah yang anda lakukan?',
+  'g5.n3.a': 'Beri dia air itu.', 'g5.n3.b': 'Kongsi dengan semua orang.',
+  'g5.n3.ra': 'Dia minum sedikit, lalu memulangkannya. "Simpan untuk yang lain," katanya. Begitulah mereka semua di sini.',
+  'g5.n3.rb': 'Setiap orang meneguk sedikit lalu menghulurkannya. Apabila botol itu kembali kepada anda, masih ada sedikit air.',
+  'g5.n4': 'Sarjan memberi anda seikat surat. "Bawa ini turun bukit. Keluarga mereka mesti menerimanya." Anda tidak mahu meninggalkan kawan-kawan.',
+  'g5.n4.a': 'Ambil surat itu.', 'g5.n4.b': 'Minta untuk tinggal.',
+  'g5.n4.ra': 'Anda menggenggam surat itu lalu pergi. Di belakang anda, bukit itu sunyi seketika.',
+  'g5.n4.rb': '"Seseorang mesti membawa kata-kata kami pulang," kata sarjan dengan lembut. "Itu juga tugas seorang askar." Anda mengambil surat itu lalu pergi.',
+  'g5.win.title': 'Surat-surat itu selamat', 'g5.win': 'Anda membawa kata-kata mereka pulang. Mengingati mereka ialah cara untuk berdiri bersama mereka.',
+
+  'g6.title': 'Pembina Negara', 'g6.scene': 'Sebuah bandar muda dengan rumah pangsa yang sedang dibina.',
+  'g6.intro': 'Tahun 1965. Negara baharu memerlukan rumah, pekerjaan, pertahanan dan air, semuanya serentak.',
+  'g6.tip': 'Setiap pusingan, hantar pasukan ke tempat yang memerlukan. Pastikan <b>keempat-empatnya</b> mencapai tahap 3 pada akhirnya.',
+  'g6.start': 'Mula bekerja!', 'g6.homes': 'Rumah', 'g6.jobs': 'Kerja', 'g6.defence': 'Pertahanan', 'g6.water': 'Air',
+  'g6.level': '{need}: tahap {n} daripada 5', 'g6.add': 'Hantar pasukan ke {need}', 'g6.take': 'Tarik balik pasukan dari {need}', 'g6.teams': 'Baki pasukan: {n}',
+  'g6.end': 'Tamat pusingan {n}', 'g6.round': 'Pusingan {n} daripada 3', 'g6.goal': 'Sasaran: tahap 3',
+  'g6.e1': 'Banyak keluarga tinggal di pondok yang sesak. Pada akhir pusingan ini, Rumah turun 1.',
+  'g6.e2': 'British berkata tentera mereka akan pergi. Pada akhir pusingan ini, Pertahanan dan Kerja turun 1.',
+  'g6.e3': 'Hujan tidak turun berminggu-minggu. Pada akhir pusingan ini, Air turun 1.',
+  'g6.win.title': 'Sebuah negara berdiri!', 'g6.win': 'Rumah, pekerjaan, pertahanan dan air. Semuanya hasil kerja bersama.',
+  'g6.lose.title': 'Belum lagi', 'g6.lose': 'Masih rendah: {needs}. Membina negara memang sukar. Cuba lagi dengan satu pasukan tambahan setiap pusingan.',
+
+  'g7.title': 'Padanan Penjaja', 'g7.scene': 'Pusat penjaja dengan gerai yang terang.',
+  'g7.intro': 'Masa makan malam! Buka dua kad setiap kali dan padankan setiap hidangan dengan namanya.', 'g7.tip': 'Ambil seberapa banyak giliran yang anda mahu.', 'g7.start': 'Jom makan!',
+  'g7.card': 'Kad {n}, tertutup', 'g7.pic': 'Gambar {dish}', 'g7.name': 'Nama: {dish}', 'g7.found': 'Dipadankan: {n}/{total}', 'g7.no': 'Bukan pasangan. Cuba lagi!',
+  'g7.rice': 'Nasi ayam', 'g7.satay': 'Satay', 'g7.laksa': 'Laksa', 'g7.prata': 'Roti prata', 'g7.toast': 'Roti bakar kaya', 'g7.ice': 'Ais kacang',
+  'g7.rice.d': 'Nasi ayam: berasal daripada hidangan yang dibawa pendatang dari Hainan, China.',
+  'g7.satay.d': 'Satay: cucuk daging yang dibakar atas arang, dimakan dengan kuah kacang.',
+  'g7.laksa.d': 'Laksa: mi dalam kuah santan pedas, kegemaran keluarga Peranakan.',
+  'g7.prata.d': 'Roti prata: roti leper rangup yang berasal dari India, dimakan dengan kari.',
+  'g7.toast.d': 'Roti bakar kaya: roti dengan jem kelapa dan telur, serta sekeping mentega.',
+  'g7.ice.d': 'Ais kacang: ais parut dengan kacang merah dan sirap berwarna-warni.',
+  'g7.win.title': 'Meja sudah penuh!', 'g7.win': 'Enam hidangan dan pelbagai budaya di satu meja. Itulah budaya penjaja.',
+};
+
+const chapters = {
+  1: {
+    title: 'Kota Singa', era: 'sekitar 1300',
+    panels: [
+      { alt: 'Senja di pulau Bintan. Sang Nila Utama yang bermahkota emas berjalan di permatang bersama para pemburu.', caption: 'Dahulu kala, seorang putera bernama Sang Nila Utama memerintah dari Palembang di Sumatera. Pada suatu petang, baginda pergi berburu di pulau Bintan.' },
+      { alt: 'Dari atas batu besar di puncak bukit, putera itu menunjuk ke pulau jauh yang berpantai putih.', caption: 'Ketika mengejar seekor rusa ke atas bukit, baginda memanjat sebuah batu besar. Jauh di seberang laut, baginda ternampak pantai berpasir putih. "Itulah Temasek," kata orang-orangnya.', bubbles: [['Sang Nila Utama', 'Tanah apakah itu, pasirnya seputih kain?']] },
+      { alt: 'Beberapa buah kapal berlayar merah merentas laut yang tenang.', caption: 'Baginda mengumpulkan kapal-kapalnya dan terus belayar ke Temasek.' },
+      { alt: 'Ribut dahsyat. Kilat menyambar dan ombak besar melambung kapal.', caption: 'Tetapi di tengah laut, ribut dahsyat melanda. Ombak memenuhi kapal!', next: 'Main: Merentas Ribut' },
+      N,
+      { alt: 'Fajar keemasan di laut yang tenang. Mahkota tenggelam di bawah air.', caption: 'Sebaik sahaja mahkota menyentuh ombak, ribut pun reda. Laut menjadi keemasan disinari fajar.' },
+      { alt: 'Di muara sungai, seekor haiwan aneh berbadan merah, berkepala hitam dan berdada putih berdiri di dalam rumput.', caption: 'Di muara sungai, mereka ternampak seekor haiwan aneh. Ia pantas dan gagah, badannya merah, kepalanya hitam dan dadanya putih.' },
+      { alt: 'Pada waktu senja, Demang Lebar Daun bercakap dengan putera raja.', bubbles: [['Demang Lebar Daun', 'Tuanku, pada hemat patik haiwan itu ialah singa!']] },
+      { alt: 'Putera raja mengangkat tangan dan menamakan pulau itu Singapura.', bubbles: [['Sang Nila Utama', 'Singa membawa petanda baik. Maka negeri ini akan dinamakan…']] },
+      { alt: 'Pelabuhan Singapura: istana di Bukit Larangan, rumah bertiang di pantai dan kapal dagang.', caption: 'Menjelang 1300-an, Singapura menjadi pelabuhan dagang yang sibuk. Ahli arkeologi percaya raja-rajanya tinggal di Bukit Larangan. Kini ia dipanggil Bukit Fort Canning.' },
+    ],
+    facts: {
+      legend: [
+        'Cerita ini berasal daripada <b>Sejarah Melayu</b>, teks istana Melayu yang ditulis pada 1600-an, kira-kira 300 tahun selepas peristiwa itu.',
+        'Ia mengisahkan Sang Nila Utama, ribut di laut, mahkota yang diserahkan dan "singa" di muara sungai. Baginda kemudian memerintah sebagai Sri Tri Buana, "Tuan Tiga Dunia".',
+        'Sejarah Melayu tidak memberikan tarikh. Tahun <b>1299</b> yang terkenal itu ialah anggaran sejarawan William Linehan pada 1947.',
+      ],
+      history: [
+        'Pelabuhan bernama <b>Temasek</b> memang wujud. Pengembara China, <b>Wang Dayuan</b>, melawat sekitar 1330 dan menyebutnya <i>Danmaxi</i>.',
+        'Sejak 1984, ahli arkeologi di <b>Bukit Fort Canning</b> menemui porselin China abad ke-14 dan syiling dinasti Song: tanda sebuah bandar dagang yang kaya.',
+        '<b>Singa tidak pernah hidup di Singapura.</b> Ramai ahli sejarah berpendapat haiwan itu ialah harimau Malaya, tetapi perkara ini masih diperdebatkan.',
+      ],
+    },
+    quiz: [
+      { q: 'Apakah nama pulau ini sebelum menjadi Singapura?', options: ['Melaka', 'Temasek', 'Bintan', 'Palembang'], explain: 'Temasek. Rekod China dari 1300-an menyebutnya Danmaxi.' },
+      { q: 'Apakah maksud "Singapura"?', options: ['Kota Singa', 'Pulau Emas', 'Pantai Pasir Putih', 'Kerajaan Laut'], explain: 'Kota Singa. Ia berasal daripada bahasa Sanskrit: simha (singa) + pura (kota).' },
+      { q: 'Singa tidak pernah hidup di Singapura. Menurut ramai ahli sejarah, apakah yang sebenarnya dilihat baginda?', options: ['Seekor gajah', 'Seekor buaya', 'Seekor harimau Malaya', 'Seekor rusa'], explain: 'Harimau Malaya ialah tekaan paling biasa, tetapi tiada siapa yang pasti. Harimau liar terakhir di Singapura ditembak pada 1930.' },
+    ],
+  },
+  2: {
+    title: 'Badang yang Gagah', era: '1300-an',
+    panels: [
+      { alt: 'Sungai diterangi bulan. Badang berdiri di tebing di sebelah lukah ikannya.', caption: 'Badang seorang miskin yang bekerja keras sepanjang hari. Setiap malam dia memasang lukah di sungai. Tetapi setiap pagi, hanya tulang yang tinggal. Ada yang memakan ikannya!' },
+      { alt: 'Hantu sungai bermata api dan berjanggut panjang muncul dari air. Badang memegang janggutnya.', caption: 'Pada suatu malam dia bersembunyi dan menunggu. Hantu sungai bermata api muncul dari air. Badang menangkap janggutnya!', bubbles: [['Hantu Sungai', 'Lepaskan aku, dan akan kutunaikan satu hajatmu!'], ['Badang', 'Jadikan aku gagah!']] },
+      { alt: 'Di istana atas bukit, Badang menghadap raja Singapura yang bermahkota emas.', caption: 'Badang menjadi begitu gagah sehingga boleh mencabut pokok besar. Raja Singapura, Sri Rana Wikrama, mendengar tentangnya lalu melantiknya sebagai hulubalang.' },
+      { alt: 'Seorang pendekar tinggi berserban turun dari kapal besar. Orang Singapura memerhati.', caption: 'Kemasyhurannya sampai ke seberang laut. Seorang raja di India menghantar pendekarnya untuk menguji Badang, dengan kapal penuh harta sebagai hadiah.', bubbles: [['Pendekar', 'Di manakah Badang? Mari lihat siapa lebih gagah!']] },
+      { alt: 'Batu besar di hadapan balai raja. Pendekar itu cuba mengangkatnya. Badang menunggu giliran.', caption: 'Mereka sama kuat, sehinggalah ujian terakhir: sebuah batu besar di hadapan balai raja. Si pendekar hanya mampu mengangkatnya hingga ke lutut.', next: 'Main: Lontaran Hebat' },
+      N,
+      { alt: 'Batu besar terbang di langit melintasi sungai. Orang di bawah bersorak.', caption: 'Batu itu terbang dari bukit hingga ke muara sungai. Si pendekar menyerahkan harta itu lalu belayar pulang.' },
+      { alt: 'Batu besar bertulisan aneh berdiri di muara Sungai Singapura. Dua orang lelaki menelitinya.', caption: 'Pada 1819, para pekerja memang menemui sebuah batu pasir besar di muara sungai. Tingginya kira-kira 3 meter dan penuh dengan tulisan yang tidak dapat dibaca.' },
+      { alt: 'Serpihan batu dipamerkan di muzium. Sebuah keluarga melihat tulisannya.', caption: 'Pada 1843, British meletupkannya untuk melebarkan muara sungai. Satu serpihan masih ada di Muzium Negara Singapura. Mesejnya masih misteri.', bubbles: [['Pelawat', 'Adakah ini batu Badang?']] },
+    ],
+    facts: {
+      legend: [
+        'Kisah Badang terdapat dalam <b>Sejarah Melayu</b>. Hantu sungai memberinya kekuatan, dan raja ketiga Singapura melantiknya sebagai hulubalang.',
+        'Dia melontar batu besar dari bukit istana, kini Fort Canning, hingga ke muara sungai.',
+        'Apabila dia meninggal dunia, raja Kalinga di India dikatakan menghantar batu untuk makamnya di Buru.',
+      ],
+      history: [
+        '<b>Batu Bersurat Singapura</b> benar-benar wujud, setinggi dan selebar kira-kira 3 meter, ditemui di muara sungai pada <b>Jun 1819</b>.',
+        'Ia diletupkan pada <b>1843</b>. Satu serpihan ada di Muzium Negara, dan <b>tiada siapa pernah membacanya sepenuhnya</b>.',
+        'Sejarah Melayu tidak pernah menyebut tulisan pada batu Badang. Orang mengaitkan keduanya kemudian, dan ahli sejarah masih membahaskannya.',
+      ],
+    },
+    quiz: [
+      { q: 'Dalam legenda, siapakah yang memberi Badang kekuatannya?', options: ['Seorang raja dari India', 'Seekor harimau', 'Hantu sungai', 'Bapanya'], explain: 'Hantu sungai menunaikan hajatnya selepas ditangkap memakan ikannya.' },
+      { q: 'Apakah yang berlaku kepada Batu Bersurat Singapura pada 1843?', options: ['Ia diletupkan', 'Ia tenggelam dalam ribut', 'Ia dihantar ke India', 'Ia ditanam di bukit'], explain: 'Ia diletupkan untuk melebarkan muara sungai. Hanya serpihannya diselamatkan.' },
+      { q: 'Apakah maksud tulisan pada Batu Bersurat Singapura?', options: ['Nama Badang', 'Undang-undang raja', 'Peta sungai', 'Tiada siapa tahu'], explain: 'Tiada siapa tahu. Tulisan itu belum pernah dibaca sepenuhnya, walaupun selepas 200 tahun.' },
+    ],
+  },
+  3: {
+    title: 'Singapura Dilanggar Todak', era: '1300-an',
+    panels: [
+      { alt: 'Kampung nelayan yang aman. Rumah bertiang di tepi laut dan kanak-kanak bermain di pasir.', caption: 'Dahulu kala, penduduk Singapura tinggal berdekatan laut. Laut memberi mereka makanan, dan kanak-kanak bermain di pasir.' },
+      { alt: 'Sekawan todak melompat dari ombak ke arah pantai. Orang ramai lari.', caption: 'Pada suatu hari, laut menyerang. Todak melompat dari ombak ke pantai, dan ramai orang terbunuh.' },
+      { alt: 'Raja mengarahkan orangnya berdiri berbaris di pantai. Todak terbang ke arah mereka.', caption: 'Raja memerintahkan orangnya berdiri berbaris dan berkubukan betis. Rancangan itu sangat buruk. Lebih ramai yang mati.', bubbles: [['Raja', 'Berdiri teguh! Buat kubu!']] },
+      { alt: 'Seorang budak kecil menunjuk ke arah kebun pisang sambil raja mendengar.', caption: 'Lalu seorang budak kecil bersuara.', bubbles: [['Budak', 'Mengapa guna betis kita? Gunalah batang pisang! Ia lembut, jadi todak akan tersangkut.'], ['Raja', 'Ikut kata budak ini!']], next: 'Main: Kubu Batang Pisang' },
+      N,
+      { alt: 'Kubu batang pisang di pantai. Todak tersangkut pada batangnya. Penduduk bersorak.', caption: 'Muncung todak yang tajam menusuk batang pisang yang lembut dan tidak dapat lepas. Singapura selamat!' },
+      { alt: 'Pada waktu malam di istana, dua pembesar berbisik kepada raja yang bimbang.', caption: 'Tetapi pembesar raja takut akan budak yang begitu bijak.', bubbles: [['Pembesar', 'Jika sekarang pun dia sudah sebijak ini, apa akan jadi apabila dia dewasa?']] },
+      { alt: 'Sebuah bukit sunyi menjadi merah pada waktu matahari terbenam.', caption: 'Raja termakan kata-kata mereka, dan budak itu dibunuh. Kata orang, bukit tempat tinggalnya menjadi merah, dan rasa bersalah itu kekal di negeri ini.' },
+      { alt: 'Redhill hari ini: rumah pangsa tinggi dan kereta api MRT.', caption: 'Bukit Merah memang wujud. Kini ia kawasan kejiranan yang sibuk, dan stesen MRT di sana bernama Redhill.' },
+    ],
+    facts: {
+      legend: [
+        '<b>Sejarah Melayu</b> menceritakan todak, kubu betis, budak yang bijak dan batang pisang.',
+        'Ia berakhir dengan amaran: apabila budak itu dibunuh, rasa bersalahnya ditanggung oleh negeri itu.',
+        'Bukit yang menjadi merah ditambah oleh pencerita kemudian. Begitu juga nama budak itu, <b>Hang Nadim</b>. Kedua-duanya tiada dalam teks lama.',
+      ],
+      history: [
+        'Tiada rekod di luar legenda yang menunjukkan todak pernah menyerang Singapura.',
+        '<b>Bukit Merah</b> tempat yang benar, dan kisahnya masih diceritakan di sana hari ini.',
+        'Sejarah Melayu mula diterbitkan dalam bahasa Inggeris pada <b>1821</b>, terjemahan John Leyden. Kisah sebegini ditulis untuk mengajar raja supaya adil.',
+      ],
+    },
+    quiz: [
+      { q: 'Apakah yang dicadangkan budak itu kepada raja?', options: ['Jala ikan', 'Batang pisang', 'Tembok batu', 'Gendang besar'], explain: 'Batang pisang lembut, jadi muncung todak tersangkut.' },
+      { q: 'Apakah maksud nama Inggeris "Redhill"?', options: ['Pantai Ikan', 'Budak Bijak', 'Rumah Raja', 'Bukit Merah'], explain: 'Bukit Merah. Red bermaksud merah dan hill bermaksud bukit.' },
+      { q: 'Bahagian manakah yang ditambah oleh pencerita kemudian?', options: ['Bukit menjadi merah', 'Todak', 'Kubu betis', 'Batang pisang'], explain: 'Bukit merah tiada dalam Sejarah Melayu. Tiga yang lain ada.' },
+    ],
+  },
+  4: {
+    title: 'Pelabuhan Bebas', era: '1819',
+    panels: [
+      { alt: 'Sungai Singapura pada 1819. Rumah bertiang di tebing dan keluarga yang tinggal di atas perahu.', caption: '1819. Pelabuhan besar 1300-an sudah lama hilang. Di sekitar Sungai Singapura tinggal sebilangan kecil penduduk, di rumah dan di perahu. Ketua mereka ialah Temenggong Abdul Rahman.' },
+      { alt: 'Stamford Raffles dan William Farquhar turun ke darat. Kapal mereka menunggu di laut.', caption: 'Pada akhir Januari, kapal British tiba. Stamford Raffles dan William Farquhar bekerja untuk Syarikat Hindia Timur Inggeris. Mereka mahukan pelabuhan di laluan laut antara India dengan China.', bubbles: [['Raffles', 'Mungkin inilah tempat yang kita perlukan.']] },
+      { alt: 'Di bawah payung kuning diraja, Tengku Hussein diiktiraf sebagai Sultan.', caption: 'Tetapi siapakah yang boleh memberi izin? Dua beradik menuntut takhta Sultan Johor. British memilih untuk mengiktiraf yang sulung, Tengku Hussein.' },
+      { alt: 'Sultan, Temenggong dan Raffles menandatangani perjanjian di meja.', caption: 'Pada 6 Februari 1819, Sultan Hussein, Temenggong dan Raffles menandatangani perjanjian. British boleh membuka pos perdagangan, dan akan membayar kedua-dua pemimpin setiap tahun.' },
+      { alt: 'William Farquhar melambai dari pantai ketika pelbagai kapal menghala ke sungai.', caption: 'Raffles pergi keesokan harinya. Farquhar tinggal untuk mentadbir petempatan baharu itu. Dia menghebahkan bahawa Singapura pelabuhan bebas: kapal tidak perlu membayar cukai pelabuhan.', bubbles: [['Farquhar', 'Marilah berdagang! Tiada cukai pelabuhan!']], next: 'Main: Gerai Dagang' },
+      N,
+      { alt: 'Pelabuhan yang sesak dengan jong, perahu Bugis dan kapal Eropah.', caption: 'Pedagang Bugis, Cina, Melayu, India, Arab dan Eropah semuanya datang. Dalam dua tahun sahaja, petempatan itu berkembang kepada kira-kira 5,000 orang.' },
+      { alt: 'Bandar yang berkembang di tepi sungai. Seorang kerani mengira penduduk.', caption: 'Pada Januari 1824, bancian rasmi pertama mencatat 10,683 orang. Pada Ogos tahun itu, perjanjian kedua menyerahkan seluruh pulau kepada British. Singapura kini tanah jajahan.' },
+    ],
+    facts: {
+      legend: [
+        '"Raffles mengasaskan Singapura." Sebenarnya, sudah ada pelabuhan sibuk di sini <b>500 tahun lebih awal</b>, dan orang sudah tinggal di sini ketika dia mendarat.',
+        '"Raffles yang membinanya." Dia pergi selepas kira-kira sepuluh hari. <b>William Farquhar</b> mentadbir petempatan itu selama empat tahun pertama.',
+        '"British membeli pulau ini pada 1819." Perjanjian pertama hanya membenarkan sebuah <b>pos perdagangan</b>.',
+      ],
+      history: [
+        'Perjanjian <b>6 Februari 1819</b> menjanjikan 5,000 dolar Sepanyol setahun kepada Sultan Hussein dan 3,000 kepada Temenggong.',
+        'Perdagangan bebas daripada cukai pelabuhan, tetapi beberapa barang seperti <b>candu dan arak</b> dicukai.',
+        'Pada <b>1824</b> terdapat 10,683 orang: 4,580 Melayu, 3,317 Cina, 1,925 Bugis, 756 India dan beberapa kumpulan kecil lain.',
+      ],
+    },
+    quiz: [
+      { q: 'Apakah maksud "pelabuhan bebas"?', options: ['Makanan percuma', 'Kapal tidak membayar cukai pelabuhan', 'Sesiapa boleh mengambil kapal', 'Tiada peraturan'], explain: 'Kapal tidak membayar cukai pelabuhan, jadi pedagang memilih Singapura.' },
+      { q: 'Siapakah yang mentadbir petempatan itu pada tahun-tahun awal?', options: ['Stamford Raffles', 'Sultan Hussein', 'John Leyden', 'William Farquhar'], explain: 'William Farquhar ialah Residen pertama. Raffles pergi sehari selepas perjanjian.' },
+      { q: 'Apakah yang diperoleh British melalui perjanjian 1819?', options: ['Sebuah pos perdagangan', 'Seluruh pulau', 'Bandar Johor', 'Sebuah angkatan kapal'], explain: 'Hanya pos perdagangan. Seluruh pulau diserahkan melalui perjanjian kedua pada 1824.' },
+    ],
+  },
+  5: {
+    title: 'Pertempuran Bukit Chandu', era: '1942',
+    panels: [
+      { alt: 'Kapal terbang perang melintasi bandar di bawah langit merah gelap. Asap naik dari pelabuhan.', caption: 'Disember 1941. Perang tiba di Asia Tenggara. Bom gugur di Singapura, dan tentera Jepun mara dengan pantas melalui Tanah Melayu.' },
+      { alt: 'Askar Rejimen Melayu berkawal di permatang hijau pada waktu fajar.', caption: 'Menjelang Februari 1942, musuh sudah berada di pulau ini. Di barat daya, di permatang Pasir Panjang, berdirilah askar Rejimen Melayu.', next: 'Main: Pembawa Pesan' },
+      N,
+      { alt: 'Bukit Chandu: sebuah rumah di atas bukit, dengan kilang di kakinya. Seorang pegawai muda memerhati.', caption: 'Pada 13 dan 14 Februari, pertempuran sampai ke Bukit Chandu. Namanya berasal daripada kilang candu di kaki bukit. Leftenan Adnan Saidi mengetuai Platun No. 7 di sini.' },
+      { alt: 'Dari balik rumput, dua askar memerhati lelaki berserban berbaris empat sebaris.', caption: 'Askar berpakaian seperti tentera Punjabi, yang berpihak kepada British, mara di jalan. Adnan melihat mereka berjalan empat sebaris, bukan tiga. Itu helah!', bubbles: [['Askar', 'Empat sebaris? Itu bukan orang kita.']] },
+      { alt: 'Beberapa askar mempertahankan puncak bukit ketika matahari terbenam.', caption: 'Bilangan mereka jauh lebih kecil, tetapi mereka tidak menyerahkan bukit itu. Leftenan Adnan dan ramai askarnya terkorban.' },
+      { alt: 'Jalan yang gelap dan sunyi. Sebuah keluarga berjalan melepasi kedai yang tutup.', caption: 'Pada 15 Februari 1942, British menyerah kalah. Singapura dinamakan Syonan-to. Selama tiga tahun tujuh bulan, rakyat hidup dalam kelaparan, ketakutan dan kehilangan.' },
+      { alt: 'Hari ini, seorang datuk dan dua cucu meletakkan bunga di luar banglo di Bukit Chandu.', caption: 'Hari ini, sebuah muzium kecil berdiri di bukit itu: Reflections at Bukit Chandu. Orang datang untuk mengingati, dan berharap akan keamanan.', bubbles: [['Datuk', 'Kita mengingati mereka, supaya ia tidak berulang lagi.']] },
+    ],
+    facts: {
+      legend: [
+        'Banyak cerita tentang cara <b>Leftenan Adnan</b> gugur. Ia tidak pernah direkodkan secara rasmi oleh tentera, dan cerita-cerita itu tidak sepakat.',
+        '"Hanya British yang mempertahankan Singapura." Sebenarnya, askar Melayu, India, Australia dan sukarelawan Cina turut berjuang.',
+        'Pembawa pesan dalam permainan itu <b>rekaan</b>. Begitu juga kata-kata askar.',
+      ],
+      history: [
+        'Adnan mengetuai <b>Platun No. 7, Kompeni C, Batalion Pertama, Rejimen Melayu</b>. Dia menyedari askar yang menyamar itu berbaris empat sebaris.',
+        'Singapura jatuh pada <b>15 Februari 1942</b>. Penyerahan ditandatangani di Kilang Ford di Bukit Timah.',
+        '<b>Reflections at Bukit Chandu</b> dibuka pada 15 Februari 2002, tepat 60 tahun kemudian.',
+      ],
+    },
+    quiz: [
+      { q: 'Bagaimanakah Leftenan Adnan mengesan penyamaran itu?', options: ['Mereka bertutur bahasa Jepun', 'Mereka tidak berkasut', 'Mereka berbaris empat sebaris', 'Mereka membawa bendera'], explain: 'Tentera British dan sekutu berbaris tiga sebaris, bukan empat.' },
+      { q: 'Dari manakah asal nama "Bukit Chandu"?', options: ['Sebuah kilang candu', 'Seorang askar berani', 'Sejenis pokok', 'Seorang raja Melayu'], explain: 'Sebuah kilang candu pernah berdiri di kaki bukit itu.' },
+      { q: 'Berapa lamakah pendudukan Jepun berlangsung?', options: ['Tujuh minggu', 'Kira-kira setahun', 'Sepuluh tahun', 'Kira-kira tiga tahun setengah'], explain: 'Tiga tahun tujuh bulan, dari Februari 1942 hingga September 1945.' },
+    ],
+  },
+  6: {
+    title: 'Lahirnya Sebuah Negara', era: '1965',
+    panels: [
+      { alt: 'Sebuah tambak menghubungkan dua pantai. Orang ramai berjalan melintasinya.', caption: 'Selepas perang, rakyat mahu memerintah sendiri. Pada September 1963, Singapura bergabung dengan Tanah Melayu, Sabah dan Sarawak untuk membentuk negara baharu: Malaysia.' },
+      { alt: 'Sebuah keluarga berkumpul di sekeliling radio pada pagi 9 Ogos 1965.', caption: 'Tetapi para pemimpin tidak sepakat tentang cara hidup sebagai satu negara. Pada pukul 10 pagi, 9 Ogos 1965, radio menyiarkan berita mengejutkan.', bubbles: [['Radio', 'Singapura kini sebuah negara merdeka!']] },
+      { alt: 'Seorang lelaki berbaju putih duduk di hadapan mikrofon dan kamera. Dia mengesat matanya dengan sapu tangan.', caption: 'Pada hari itu, Perdana Menteri Lee Kuan Yew berucap di televisyen. Beliau percaya kepada penyatuan itu sepanjang hayat dewasanya. Beliau menyebutnya "detik yang memilukan", lalu menangis.' },
+      { alt: 'Kampung sesak dengan pondok kayu. Orang beratur dengan baldi di satu paip.', caption: 'Negara baharu itu kecil. Hampir tiada sumber alam. Banyak keluarga tinggal di pondok yang sesak, dan sebahagian besar air datang dari seberang sempadan.', bubbles: [['Jiran', 'Apa akan jadi kepada kita?']] },
+      { alt: 'Blok rumah pangsa baharu didirikan. Sebuah keluarga berpindah masuk.', caption: 'Maka rakyat pun bekerja. Lembaga perumahan sudah membina lebih 50,000 flat dalam lima tahun. Kini lebih banyak lagi dibina.', next: 'Main: Pembina Negara' },
+      N,
+      { alt: 'Kilang di Jurong pada waktu matahari terbit. Pekerja tiba dan sebuah kapal kargo menunggu.', caption: 'Paya di Jurong menjadi kilang. Pada 1967, pemuda pertama dipanggil menjalani Perkhidmatan Negara untuk mempertahankan tanah air baharu mereka.' },
+      { alt: 'Orang daripada semua kaum memandang bendera Singapura yang dinaikkan.', caption: 'Pada 21 September 1965, Singapura menjadi anggota ke-117 Pertubuhan Bangsa-Bangsa Bersatu. Empat bahasa, banyak agama, satu bangsa.' },
+    ],
+    facts: {
+      legend: [
+        '"Singapura berperang untuk merdeka pada 1965." Tiada perang. Ia <b>berpisah daripada Malaysia</b>, dan ramai orang bersedih.',
+        '"Ia hanya kampung nelayan sebelum 1965." Ia sudah menjadi salah satu <b>pelabuhan tersibuk</b> di Asia, tetapi menghadapi masalah perumahan dan kekurangan kerja.',
+        '"Seorang pemimpin melakukan semuanya." Ramai orang membina negara ini. <b>Lim Kim San</b> mengetuai lembaga perumahan, dan <b>Goh Keng Swee</b> merancang kilang di Jurong.',
+      ],
+      history: [
+        'Pemasyhuran dibacakan di Radio Singapura pada <b>pukul 10 pagi, 9 Ogos 1965</b>. Sebab itulah Hari Kebangsaan jatuh pada 9 Ogos.',
+        'Perjanjian air dengan Johor dari 1961 dan 1962 <b>dijamin</b> apabila kedua-dua negara berpisah.',
+        '<b>Majulah Singapura</b> dicipta oleh <b>Zubir Said</b> pada 1958. Ia dinyanyikan dalam bahasa Melayu, bahasa kebangsaan.',
+      ],
+    },
+    quiz: [
+      { q: 'Bagaimanakah Singapura merdeka pada 1965?', options: ['Ia menang perang', 'Ia berpisah daripada Malaysia', 'Ia membeli kebebasannya', 'Ia menyertai Britain'], explain: 'Ia berpisah daripada Malaysia pada 9 Ogos 1965, selepas kurang dua tahun bersama.' },
+      { q: 'Siapakah yang mencipta lagu kebangsaan "Majulah Singapura"?', options: ['Lee Kuan Yew', 'Lim Kim San', 'Zubir Said', 'Goh Keng Swee'], explain: 'Zubir Said menciptanya pada 1958. Ia menjadi lagu kebangsaan pada 1965.' },
+      { q: 'Apakah empat bahasa rasmi?', options: ['Melayu, Mandarin, Tamil dan Inggeris', 'Melayu, Hindi, Thai dan Inggeris', 'Mandarin, Belanda, Tamil dan Melayu', 'Inggeris, Arab, Melayu dan Tamil'], explain: 'Melayu, Mandarin, Tamil dan Inggeris. Bahasa Melayu juga bahasa kebangsaan.' },
+    ],
+  },
+  7: {
+    title: 'Kota Singa Hari Ini', era: 'Hari ini',
+    panels: [
+      { alt: 'Merlion memancutkan air ke Marina Bay, dengan menara tinggi di belakangnya.', caption: 'Selamat datang ke Singapura hari ini! Di tepi teluk berdiri Merlion, berkepala singa dan berbadan ikan.', bubbles: [['Pelancong', 'Adakah Merlion daripada legenda lama?']] },
+      { alt: 'Kereta api MRT melintasi blok rumah pangsa. Orang menunggu di bawah.', caption: 'Kereta api MRT pertama berjalan pada 1987, antara lima stesen sahaja. Kini kereta api merentas seluruh pulau.' },
+      { alt: 'Jiran pelbagai budaya berkongsi makanan di meja panjang di bawah blok.', caption: 'Kebanyakan keluarga tinggal di flat, berjiran dengan orang daripada budaya lain. Mereka saling mengunjungi pada Hari Raya, Tahun Baru Cina, Deepavali dan Krismas.', bubbles: [['Jiran', 'Sudah makan? Mari duduk!']] },
+      { alt: 'Pusat penjaja yang sibuk pada waktu malam dengan tiga gerai terang.', caption: 'Dan semua orang suka makan! Pada 1970-an dan 1980-an, ribuan penjaja jalanan berpindah ke pusat penjaja, tempat seluruh Singapura makan bersama.', next: 'Main: Padanan Penjaja' },
+      N,
+      { alt: 'Supertree gergasi bercahaya pada waktu senja di sebuah taman.', caption: 'Dahulu air menjadi kebimbangan. Kini air terpakai dibersihkan sehingga selamat diminum. Di taman tepi teluk, Supertree gergasi menerangi malam.' },
+      { alt: 'Seekor singa berdiri di atas batu ketika matahari terbit, memandang Singapura moden.', caption: 'Tujuh ratus tahun dahulu, seorang putera dikatakan melihat singa di sini. Singa tidak pernah ada. Tetapi namanya kekal, dan Kota Singa masih menulis kisahnya.' },
+    ],
+    facts: {
+      legend: [
+        '"Merlion makhluk purba." Ia bermula sebagai <b>logo pelancongan</b> pada 1960-an. Patungnya dirasmikan pada 1972.',
+        'Kepala singanya mengingatkan kisah <b>Sang Nila Utama</b>. Badan ikannya mengingatkan masa lalu Singapura di tepi laut.',
+        '"Makanan penjaja datang dari luar dan tidak berubah." Pendatang membawanya, kemudian para tukang masak <b>mengubahnya</b> mengikut selera tempatan.',
+      ],
+      history: [
+        '<b>Budaya penjaja</b> disenaraikan sebagai warisan hidup UNESCO pada 16 Disember 2020. Ia penyenaraian pertama Singapura.',
+        'Bahagian pertama <b>MRT</b> dibuka pada 7 November 1987, dari Yio Chu Kang ke Toa Payoh.',
+        '<b>NEWater</b>, yang dibuat daripada air terpakai, dilancarkan pada 2003. Supertree di Gardens by the Bay dibuka pada 2012.',
+      ],
+    },
+    quiz: [
+      { q: 'Dari manakah asal Merlion?', options: ['Sejarah Melayu', 'Sebuah tokong Cina', 'Lagu seorang pelaut', 'Sebuah logo pelancongan'], explain: 'Ia direka sebagai logo pelancongan pada 1960-an. Patungnya menyusul pada 1972.' },
+      { q: 'Apakah yang disenaraikan UNESCO pada 2020?', options: ['Budaya penjaja', 'MRT', 'Supertree', 'Batu Bersurat Singapura'], explain: 'Budaya penjaja ialah penyenaraian pertama Singapura dalam senarai warisan hidup UNESCO.' },
+      { q: 'NEWater dibuat daripada apa?', options: ['Hujan dari bukit', 'Ais yang cair', 'Air terpakai yang dibersihkan', 'Air kelapa'], explain: 'Air terpakai dibersihkan dengan penapis khas sehingga selamat diminum.' },
+    ],
+  },
+};
+
+export default { ui, chapters };

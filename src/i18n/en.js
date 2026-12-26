@@ -15,6 +15,7 @@ export default {
 
   // Title screen
   'title.sub': 'Legends of the Lion City',
+  'title.scene': 'A lion stands on a rock in front of a setting sun, above the sea. A ship sails past.',
   'title.begin': 'Begin the journey',
   'title.continue': 'Continue the journey',
   'title.chapters': 'Chapters',

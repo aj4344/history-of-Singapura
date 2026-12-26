@@ -374,9 +374,13 @@ button {
 .topbar h1 {
   font-family: var(--f-title);
   font-size: clamp(18px, 2.6vw, 28px);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Focused by script when a screen changes; not a control, so no ring. */
+[tabindex='-1']:focus {
+  outline: none;
 }
 
 .dots {
@@ -518,7 +522,7 @@ button {
   font-size: 16px;
 }
 
-.chapter-card h3 {
+.chapter-card h2 {
   font-family: var(--f-title);
   font-size: 19px;
   line-height: 1.15;
@@ -541,9 +545,18 @@ button {
 
 .chapter-card.locked {
   cursor: not-allowed;
-  background: #cdbfa9;
-  filter: saturate(0.25);
-  opacity: 0.8;
+  background: #cfc6b8;
+}
+
+.chapter-card.locked svg {
+  filter: grayscale(0.8);
+}
+
+/* Small labels need full-strength ink on the dimmed card. */
+.chapter-card.locked .num,
+.chapter-card.locked .era {
+  color: var(--ink);
+  opacity: 1;
 }
 
 .chapter-card .stars {
@@ -670,6 +683,19 @@ button {
   justify-content: flex-start;
   text-align: left;
   min-height: 58px;
+  /* Text and background change together, or the answer blinks out mid-fade. */
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+/* The mark means the answer doesn't rely on color alone. */
+.quiz-options .btn.right::after {
+  content: '✓';
+  margin-left: auto;
+}
+
+.quiz-options .btn.wrong::after {
+  content: '✗';
+  margin-left: auto;
 }
 
 .quiz-options .btn.right {
@@ -1501,6 +1527,25 @@ button {
 
   .g-hawker .controls {
     flex-direction: column;
+  }
+
+  /* Translated labels take two lines here, so the event card starts lower. */
+  .g-build .goal {
+    top: 23%;
+  }
+
+  .g-build .chip {
+    border-radius: 14px;
+    letter-spacing: 0;
+    line-height: 1.15;
+  }
+
+  .langs {
+    gap: 4px;
+  }
+
+  .lang {
+    padding: 4px 8px;
   }
 }
 
